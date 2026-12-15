@@ -232,9 +232,9 @@
 
     /* Keterangan column */
     .col-keterangan-text {
-      width: 210px;
-      max-width: 220px;
-      min-width: 150px;
+      width: 168px;
+      max-width: 176px;
+      min-width: 120px;
       white-space: normal;
       line-height: 1.38;
       font-size: 12px;
@@ -617,7 +617,7 @@
   <!-- DASHBOARD VIEW -->
   <div id="dashboardView" style="display:none;">
     <!-- Sticky Top Header -->
-    <header class="site-header">
+    <header class="site-header" id="siteHeader">
       <div class="header-inner">
         <div class="header-left">
           <div class="brand-lockup">
@@ -633,14 +633,33 @@
             </div>
           </div>
 
-          <div class="header-divider"></div>
-
-          <div class="user-role-badge" id="dispRoleWrapper" title="">
-            <span id="dispUsername" class="user-role-badge-text">-</span>
-          </div>
+          <button type="button" class="hamburger-btn" id="mobileMenuBtn" aria-label="Buka Menu" aria-expanded="false" aria-controls="headerActionsMenu">
+            <span class="hamburger-box" aria-hidden="true">
+              <span class="hamburger-line"></span>
+              <span class="hamburger-line"></span>
+              <span class="hamburger-line"></span>
+            </span>
+          </button>
         </div>
 
-        <div class="header-actions">
+        <div class="header-actions" id="headerActionsMenu">
+          <div class="header-menu-item header-menu-theme">
+            <span class="mobile-menu-label">Tema Tampilan</span>
+            <div class="theme-toggle-group" role="group" aria-label="Pilih Tema">
+              <button type="button" class="theme-toggle-btn" data-theme-choice="light" title="Mode Terang" aria-label="Mode Terang">
+                <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                </svg>
+              </button>
+              <button type="button" class="theme-toggle-btn is-active" data-theme-choice="dark" title="Mode Gelap" aria-label="Mode Gelap">
+                <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
           <button type="button" class="nav-btn" id="refreshBtn" title="Muat Ulang Data">
             <svg id="refreshIcon" class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"></path>
@@ -657,18 +676,12 @@
             <span>Tambah Konfirmasi</span>
           </button>
 
-          <div class="theme-toggle-group" role="group" aria-label="Pilih Tema">
-            <button type="button" class="theme-toggle-btn" data-theme-choice="light" title="Mode Terang" aria-label="Mode Terang">
-              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="4"></circle>
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-              </svg>
-            </button>
-            <button type="button" class="theme-toggle-btn is-active" data-theme-choice="dark" title="Mode Gelap" aria-label="Mode Gelap">
-              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-              </svg>
-            </button>
+          <div class="user-role-badge" id="dispRoleWrapper" title="">
+            <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span id="dispUsername" class="user-role-badge-text">-</span>
           </div>
 
           <button type="button" class="logout-btn" id="logoutBtn" title="Keluar">
@@ -696,7 +709,7 @@
         <div class="step-card">
           <div class="step-num step-2">2</div>
           <div class="step-info">
-            <h4>Verifikator 1 (Katim)</h4>
+            <h4>Verifikator 1</h4>
             <span>Pemeriksaan &amp; persetujuan tahap pertama</span>
           </div>
         </div>
@@ -721,7 +734,7 @@
             </svg>
           </div>
           <div class="kpi-meta">
-            <span class="kpi-label">Total Pengajuan</span>
+            <span class="kpi-label">Jumlah Pengajuan</span>
             <span class="kpi-value" id="kpiTotal">0</span>
           </div>
         </div>
@@ -748,7 +761,7 @@
             </svg>
           </div>
           <div class="kpi-meta">
-            <span class="kpi-label">Menunggu Auditor</span>
+            <span class="kpi-label">Menunggu Verifikator 2</span>
             <span class="kpi-value" id="kpiPendingV2">0</span>
           </div>
         </div>
@@ -761,7 +774,7 @@
             </svg>
           </div>
           <div class="kpi-meta">
-            <span class="kpi-label">Disetujui Final</span>
+            <span class="kpi-label">Disetujui</span>
             <span class="kpi-value" id="kpiApproved">0</span>
           </div>
         </div>
@@ -792,7 +805,7 @@
 
         <div class="approval-bulk-actions" id="bulkActionsGroup" style="display:none;">
           <button type="button" class="btn-primary" id="bulkApproveBtn">
-            Approve Terpilih (<span id="selectedCount" class="numeral">0</span>)
+            Approve (<span id="selectedCount" class="numeral">0</span>)
           </button>
         </div>
       </div>
@@ -1077,6 +1090,47 @@
     const searchInput = document.getElementById('searchInput');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
 
+    
+    // Mobile / Tablet Hamburger Menu Toggle
+    const siteHeader = document.getElementById('siteHeader');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const headerActionsMenu = document.getElementById('headerActionsMenu');
+
+    function setMobileMenuOpen(isOpen) {
+      if (!siteHeader || !mobileMenuBtn) return;
+      siteHeader.classList.toggle('menu-open', isOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      mobileMenuBtn.setAttribute('aria-label', isOpen ? 'Tutup Menu' : 'Buka Menu');
+    }
+
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nextState = !siteHeader.classList.contains('menu-open');
+        setMobileMenuOpen(nextState);
+      });
+    }
+
+    if (headerActionsMenu) {
+      headerActionsMenu.addEventListener('click', (e) => {
+        if (e.target.closest('#refreshBtn, #openNewModalBtn, #logoutBtn')) {
+          setMobileMenuOpen(false);
+        }
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (siteHeader && siteHeader.classList.contains('menu-open') && !siteHeader.contains(e.target)) {
+        setMobileMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && siteHeader && siteHeader.classList.contains('menu-open')) {
+        setMobileMenuOpen(false);
+      }
+    });
+
     // Theme Toggle (Shared across Login & Sticky Header using html.dark class per style.css)
     const savedTheme = localStorage.getItem('approvalst_theme') || 'dark';
     applyTheme(savedTheme);
@@ -1196,9 +1250,9 @@
 
       let roleLabel = 'Pegawai (User)';
       if (currentUser.role === 'verifikator1') {
-        roleLabel = 'Verifikator 1 (Katim)';
+        roleLabel = 'Verifikator 1';
       } else if (currentUser.role === 'verifikator2') {
-        roleLabel = 'Verifikator 2 (Auditor)';
+        roleLabel = 'Verifikator 2';
       }
 
       const displayUsername = currentUser.username || currentUser.nama || '-';
@@ -1284,7 +1338,7 @@
       if (status === 'REJECTED') {
         return `<span class="badge badge-rejected">&#10005; ditolak</span>`;
       }
-      return `<span class="badge badge-no">&#9203; belum</span>`;
+      return `<span class="badge badge-no">belum</span>`;
     }
 
     function parseDateToTimestamp(dateStr) {
@@ -1441,11 +1495,11 @@
         const unifiedStatusHtml = `
           <div class="status-stack">
             <div class="status-row">
-              <span class="status-stage-tag">Katim</span>
+              <span class="status-stage-tag">Verifikator 1</span>
               ${renderBadge(r.approvalKatim)}
             </div>
             <div class="status-row">
-              <span class="status-stage-tag">Auditor</span>
+              <span class="status-stage-tag">Verifikator 2</span>
               ${step2Display}
             </div>
           </div>
