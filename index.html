@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApprovalST LHP — Two-Step Attendance Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --accent: #14b8a6;
+      --bg-base: #0b1120;
+      --bg-gradient: radial-gradient(circle at 15% 15%, rgba(20, 184, 166, 0.16), transparent 40%),
+                     radial-gradient(circle at 85% 80%, rgba(14, 165, 233, 0.14), transparent 45%),
+                     #0b1120;
+      --glass-bg: rgba(17, 25, 40, 0.72);
+      --glass-card: rgba(30, 41, 59, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --input-bg: rgba(15, 23, 42, 0.75);
+      --table-hover: rgba(20, 184, 166, 0.08);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --info: #38bdf8;
+    }
+
+    [data-theme="light"] {
+      --primary: #0d9488;
+      --primary-hover: #0f766e;
+      --accent: #0d9488;
+      --bg-base: #f0fdfa;
+      --bg-gradient: radial-gradient(circle at 15% 15%, rgba(20, 184, 166, 0.14), transparent 45%),
+                     radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.12), transparent 45%),
+                     #f1f5f9;
+      --glass-bg: rgba(255, 255, 255, 0.82);
+      --glass-card: rgba(255, 255, 255, 0.75);
+      --glass-border: rgba(15, 23, 42, 0.1);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --input-bg: rgba(255, 255, 255, 0.9);
+      --table-hover: rgba(13, 148, 136, 0.07);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* Floating Glass Controls */
+    .floating-controls {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1000;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      padding: 6px 10px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Login Container */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.15);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .login-card h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .login-card p.subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.45;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .config-toggle {
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    .config-toggle button {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .endpoint-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid var(--glass-border);
+      display: none;
+    }
+
+    .endpoint-box.open {
+      display: block;
+    }
+
+    /* Dashboard Layout */
+    .app-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 76px 20px 40px;
+      display: none;
+    }
+
+    .header-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .user-meta h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .user-meta p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .role-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .role-user { background: rgba(56, 189, 248, 0.18); color: #38bdf8; }
+    .role-verifikator1 { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .role-verifikator2 { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+
+    /* Workflow Banner */
+    .workflow-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .step-card {
+      background: var(--glass-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-info h4 { font-size: 0.85rem; font-weight: 600; }
+    .step-info span { font-size: 0.76rem; color: var(--text-muted); }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .kpi-val {
+      font-size: 1.65rem;
+      font-weight: 700;
+    }
+
+    /* Toolbar */
+    .toolbar-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .filters-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      flex: 1;
+    }
+
+    .search-input {
+      min-width: 220px;
+      max-width: 300px;
+    }
+
+    .select-filter {
+      width: auto;
+      min-width: 165px;
+    }
+
+    .actions-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-card);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-sm:hover { border-color: var(--accent); }
+    .btn-accent { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-accent:hover { background: var(--primary-hover); }
+    .btn-approve { background: rgba(16, 185, 129, 0.16); color: #10b981; border-color: rgba(16, 185, 129, 0.35); }
+    .btn-approve:hover { background: #10b981; color: #fff; }
+    .btn-reject { background: rgba(239, 68, 68, 0.15); color: #ef4444; border-color: rgba(239, 68, 68, 0.35); }
+    .btn-reject:hover { background: #ef4444; color: #fff; }
+    .btn-reset { background: rgba(148, 163, 184, 0.15); color: var(--text-muted); }
+
+    /* Table */
+    .table-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    thead th {
+      background: rgba(15, 23, 42, 0.45);
+      color: var(--text-muted);
+      font-weight: 600;
+      text-align: left;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--glass-border);
+      white-space: nowrap;
+    }
+
+    [data-theme="light"] thead th {
+      background: rgba(241, 245, 249, 0.9);
+    }
+
+    tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--glass-border);
+      vertical-align: middle;
+    }
+
+    tbody tr:hover {
+      background: var(--table-hover);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-yes { background: rgba(16, 185, 129, 0.18); color: #10b981; }
+    .badge-no { background: rgba(245, 158, 11, 0.18); color: #f59e0b; }
+    .badge-rejected { background: rgba(239, 68, 68, 0.18); color: #ef4444; }
+    .badge-locked { background: rgba(148, 163, 184, 0.16); color: var(--text-muted); }
+
+    .doc-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .doc-link:hover { text-decoration: underline; }
+
+    .action-cell {
+      display: flex;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .mini-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .modal-header h3 { font-size: 1.1rem; font-weight: 700; }
+
+    .close-modal {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--glass-border);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      box-shadow: var(--shadow);
+      z-index: 3000;
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .workflow-bar { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .header-card { padding: 16px; }
+      .floating-controls { top: 10px; right: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Controls -->
+  <div class="floating-controls">
+    <button class="icon-btn" id="themeToggle" title="Ganti Tema">
+      <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="5"></circle>
+        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+      </svg>
+      <span id="themeLabel">Light</span>
+    </button>
+    <button class="icon-btn" id="logoutBtn" style="display:none; color:#ef4444;" title="Keluar">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+        <polyline points="16 17 21 12 16 7"></polyline>
+        <line x1="21" y1="12" x2="9" y2="12"></line>
+      </svg>
+      <span>Logout</span>
+    </button>
+  </div>
+
+  <!-- LOGIN VIEW -->
+  <div class="login-wrapper" id="loginView">
+    <div class="login-card">
+      <div class="brand-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        ApprovalST LHP • Two-Step Verification
+      </div>
+      <h1>Sistem Verifikasi Absensi</h1>
+      <p class="subtitle">Masuk menggunakan kredensial pada sheet <strong>user</strong> untuk mengajukan atau memverifikasi konfirmasi kehadiran.</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" class="form-control" placeholder="Masukkan username (mis. nuhi, ir4, andrie)" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="Masukkan password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn-primary" id="loginBtn">
+          <span>Masuk ke Sistem</span>
+        </button>
+      </form>
+
+      <div class="config-toggle">
+        <button type="button" id="toggleEndpointBtn">Konfigurasi URL Google Apps Script (/exec)</button>
+      </div>
+      <div class="endpoint-box" id="endpointBox">
+        <div class="form-group" style="margin-bottom:8px;">
+          <label for="gasUrlInput" style="font-size:0.75rem;">Web App Endpoint URL</label>
+          <input type="url" id="gasUrlInput" class="form-control" style="font-size:0.8rem; padding:8px 10px;" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <button type="button" class="btn-sm btn-accent" style="width:100%; justify-content:center;" id="saveEndpointBtn">Simpan Endpoint</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <div class="app-container" id="dashboardView">
+    <!-- User Header -->
+    <div class="header-card">
+      <div class="user-meta">
+        <h2>
+          <span id="dispNama">-</span>
+          <span class="role-pill" id="dispRoleBadge">-</span>
+        </h2>
+        <p>NIP: <strong id="dispNip">-</strong> &bull; Username: <span id="dispUsername">-</span></p>
+      </div>
+      <div class="actions-group">
+        <button class="btn-sm" id="refreshBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          Muat Ulang
+        </button>
+        <button class="btn-sm btn-accent" id="openNewModalBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Ajukan Konfirmasi
+        </button>
+      </div>
+    </div>
+
+    <!-- Two-Step Verification Visual Guide -->
+    <div class="workflow-bar">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-info">
+          <h4>Pengajuan Pegawai (User)</h4>
+          <span>Input tanggal, status absensi, &amp; bukti dukung</span>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:#d97706;">2</div>
+        <div class="step-info">
+          <h4>Verifikator 1 (Katim)</h4>
+          <span>Pemeriksaan &amp; persetujuan tahap pertama</span>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:#059669;">3</div>
+        <div class="step-info">
+          <h4>Verifikator 2 (Inspektorat / Auditor)</h4>
+          <span>Audit &amp; pengesahan akhir setelah Katim</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI Summary -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Pengajuan</div>
+        <div class="kpi-val" id="kpiTotal">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Menunggu Verifikator 1</div>
+        <div class="kpi-val" style="color:#fbbf24;" id="kpiPendingV1">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Menunggu Auditor (V2)</div>
+        <div class="kpi-val" style="color:#38bdf8;" id="kpiPendingV2">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Disetujui Final (V1 &amp; V2)</div>
+        <div class="kpi-val" style="color:#10b981;" id="kpiApproved">0</div>
+      </div>
+    </div>
+
+    <!-- Filter & Bulk Action Toolbar -->
+    <div class="toolbar-card">
+      <div class="filters-group">
+        <input type="text" id="searchInput" class="form-control search-input" placeholder="Cari Nama, NIP, Tanggal, Status..." />
+        <select id="statusFilter" class="form-control select-filter">
+          <option value="ALL">Semua Tahapan</option>
+          <option value="PENDING_V1">Menunggu Verifikator 1</option>
+          <option value="PENDING_V2">Siap Audit Verifikator 2</option>
+          <option value="FINAL_APPROVED">Disetujui Final</option>
+          <option value="REJECTED">Ditolak</option>
+        </select>
+      </div>
+
+      <div class="actions-group" id="bulkActionsGroup" style="display:none;">
+        <button class="btn-sm btn-approve" id="bulkApproveBtn">Approve Terpilih (<span id="selectedCount">0</span>)</button>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-card">
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:36px;" id="thCheck"><input type="checkbox" id="selectAllChk" /></th>
+              <th>No</th>
+              <th>Pegawai &amp; NIP</th>
+              <th>Tanggal</th>
+              <th>Keterangan Perubahan</th>
+              <th>Data Dukung</th>
+              <th>Tahap 1 (Katim)</th>
+              <th>Tahap 2 (Auditor)</th>
+              <th>Log Terakhir</th>
+              <th id="thAction">Aksi Verifikasi</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr>
+              <td colspan="10" style="text-align:center; padding:32px; color:var(--text-muted);">Memuat data absensi...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL NEW REQUEST -->
+  <div class="modal-backdrop" id="newModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Ajukan Konfirmasi Absensi</h3>
+        <button class="close-modal" id="closeModalBtn">&times;</button>
+      </div>
+      <form id="newRequestForm">
+        <div class="form-group">
+          <label for="reqTanggal">Tanggal Absensi</label>
+          <input type="date" id="reqTanggal" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="reqStatus">Perubahan Status Absensi</label>
+          <select id="reqStatus" class="form-control" required>
+            <option value="Status Absensi dari Alpa menjadi DL">Status Absensi dari Alpa menjadi DL (Dinas Luar)</option>
+            <option value="Status Absensi dari Alpa menjadi Cuti">Status Absensi dari Alpa menjadi Cuti</option>
+            <option value="Status Absensi dari Alpa menjadi Sakit">Status Absensi dari Alpa menjadi Sakit</option>
+            <option value="Status Absensi dari Alpa menjadi Hadir (Kendala Mesin/Jaringan)">Status Absensi dari Alpa menjadi Hadir (Kendala Mesin/Jaringan)</option>
+            <option value="Status Absensi dari Terlambat menjadi Tepat Waktu (Tugas Kedinasan)">Status Absensi dari Terlambat menjadi Tepat Waktu (Tugas Kedinasan)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="reqLink">Link Data Dukung (Google Drive / Surat Tugas / LHP)</label>
+          <input type="url" id="reqLink" class="form-control" placeholder="https://drive.google.com/..." />
+        </div>
+        <button type="submit" class="btn-primary" id="submitReqBtn">Kirim Pengajuan</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION: Ganti URL ini dengan URL Web App Google Apps Script Anda
+    // =========================================================================
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID_HERE/exec';
+
+    let GAS_URL = localStorage.getItem('approvalst_gas_url') || DEFAULT_GAS_URL;
+    let currentUser = null;
+    let authToken = sessionStorage.getItem('approvalst_token') || null;
+    let allRecords = [];
+    let selectedRows = new Set();
+
+    // Elements
+    const loginView = document.getElementById('loginView');
+    const dashboardView = document.getElementById('dashboardView');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const gasUrlInput = document.getElementById('gasUrlInput');
+    gasUrlInput.value = GAS_URL;
+
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+    const savedTheme = localStorage.getItem('approvalst_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    themeLabel.textContent = savedTheme === 'dark' ? 'Light' : 'Dark';
+
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('approvalst_theme', next);
+      themeLabel.textContent = next === 'dark' ? 'Light' : 'Dark';
+    });
+
+    // Endpoint Config Toggle
+    document.getElementById('toggleEndpointBtn').addEventListener('click', () => {
+      document.getElementById('endpointBox').classList.toggle('open');
+    });
+
+    document.getElementById('saveEndpointBtn').addEventListener('click', () => {
+      const val = gasUrlInput.value.trim();
+      if (!val.startsWith('https://script.google.com/')) {
+        showToast('URL harus diawali https://script.google.com/');
+        return;
+      }
+      GAS_URL = val;
+      localStorage.setItem('approvalst_gas_url', val);
+      showToast('Endpoint Google Apps Script tersimpan.');
+      document.getElementById('endpointBox').classList.remove('open');
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3500);
+    }
+
+    async function callApi(payload) {
+      if (!GAS_URL || GAS_URL.includes('YOUR_DEPLOYMENT_ID_HERE')) {
+        throw new Error('Silakan isi URL Web App Google Apps Script terlebih dahulu pada menu Konfigurasi URL.');
+      }
+      const res = await fetch(GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    // Restore Session if available
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedUser = sessionStorage.getItem('approvalst_user');
+      if (authToken && savedUser) {
+        currentUser = JSON.parse(savedUser);
+        enterDashboard();
+      }
+    });
+
+    // Login Submit
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Memverifikasi...';
+
+      try {
+        const res = await callApi({ action: 'login', username, password });
+        if (res.success) {
+          authToken = res.token;
+          currentUser = res.user;
+          sessionStorage.setItem('approvalst_token', authToken);
+          sessionStorage.setItem('approvalst_user', JSON.stringify(currentUser));
+          showToast('Selamat datang, ' + currentUser.nama);
+          enterDashboard();
+        } else {
+          showToast(res.message || 'Login gagal.');
+        }
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Masuk ke Sistem</span>';
+      }
+    });
+
+    // Logout
+    logoutBtn.addEventListener('click', () => {
+      sessionStorage.removeItem('approvalst_token');
+      sessionStorage.removeItem('approvalst_user');
+      authToken = null;
+      currentUser = null;
+      allRecords = [];
+      selectedRows.clear();
+      dashboardView.style.display = 'none';
+      logoutBtn.style.display = 'none';
+      loginView.style.display = 'flex';
+      document.getElementById('password').value = '';
+    });
+
+    function enterDashboard() {
+      loginView.style.display = 'none';
+      dashboardView.style.display = 'block';
+      logoutBtn.style.display = 'inline-flex';
+
+      document.getElementById('dispNama').textContent = currentUser.nama;
+      document.getElementById('dispNip').textContent = currentUser.nip;
+      document.getElementById('dispUsername').textContent = currentUser.username;
+
+      const badge = document.getElementById('dispRoleBadge');
+      badge.className = 'role-pill';
+      if (currentUser.role === 'verifikator1') {
+        badge.textContent = 'Verifikator 1 (Katim)';
+        badge.classList.add('role-verifikator1');
+      } else if (currentUser.role === 'verifikator2') {
+        badge.textContent = 'Verifikator 2 (Auditor)';
+        badge.classList.add('role-verifikator2');
+      } else {
+        badge.textContent = 'Pegawai (User)';
+        badge.classList.add('role-user');
+      }
+
+      const isVerifier = (currentUser.role === 'verifikator1' || currentUser.role === 'verifikator2');
+      document.getElementById('thCheck').style.display = isVerifier ? '' : 'none';
+      document.getElementById('thAction').style.display = isVerifier ? '' : 'none';
+      document.getElementById('bulkActionsGroup').style.display = isVerifier ? 'flex' : 'none';
+
+      // Default filter for verifiers to show actionable items first, or ALL
+      if (currentUser.role === 'verifikator1') {
+        document.getElementById('statusFilter').value = 'ALL';
+      } else if (currentUser.role === 'verifikator2') {
+        document.getElementById('statusFilter').value = 'ALL';
+      }
+
+      loadData();
+    }
+
+    async function loadData(forceRefresh = false) {
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding:32px; color:var(--text-muted);">Mengambil data dari Google Sheets...</td></tr>';
+      selectedRows.clear();
+      updateSelectedCount();
+
+      try {
+        const res = await callApi({ action: 'getData', token: authToken, forceRefresh });
+        if (!res.success) {
+          showToast(res.message);
+          if (res.message.toLowerCase().includes('sesi')) logoutBtn.click();
+          return;
+        }
+        allRecords = res.records || [];
+        updateKpis();
+        renderTable();
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:24px; color:#ef4444;">${err.message}</td></tr>`;
+      }
+    }
+
+    document.getElementById('refreshBtn').addEventListener('click', () => loadData(true));
+
+    function updateKpis() {
+      const total = allRecords.length;
+      const pendingV1 = allRecords.filter(r => r.approvalKatim === 'NO').length;
+      const pendingV2 = allRecords.filter(r => r.approvalKatim === 'YES' && r.approvalInspektorat === 'NO').length;
+      const approved = allRecords.filter(r => r.approvalKatim === 'YES' && r.approvalInspektorat === 'YES').length;
+
+      document.getElementById('kpiTotal').textContent = total;
+      document.getElementById('kpiPendingV1').textContent = pendingV1;
+      document.getElementById('kpiPendingV2').textContent = pendingV2;
+      document.getElementById('kpiApproved').textContent = approved;
+    }
+
+    function renderBadge(status, step) {
+      if (status === 'YES') {
+        return `<span class="badge badge-yes">&#10003; Approved</span>`;
+      }
+      if (status === 'REJECTED') {
+        return `<span class="badge badge-rejected">&#10005; Ditolak</span>`;
+      }
+      if (step === 2) {
+        return `<span class="badge badge-no">&#9203; Menunggu Audit</span>`;
+      }
+      return `<span class="badge badge-no">&#9203; Pending</span>`;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('tableBody');
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const filter = document.getElementById('statusFilter').value;
+      const isVerifier = (currentUser.role === 'verifikator1' || currentUser.role === 'verifikator2');
+
+      const filtered = allRecords.filter(r => {
+        const matchSearch = !query ||
+          r.nama.toLowerCase().includes(query) ||
+          r.nip.toLowerCase().includes(query) ||
+          r.tanggal.toLowerCase().includes(query) ||
+          r.statusAbsensi.toLowerCase().includes(query);
+
+        if (!matchSearch) return false;
+
+        if (filter === 'PENDING_V1') return r.approvalKatim === 'NO';
+        if (filter === 'PENDING_V2') return r.approvalKatim === 'YES' && r.approvalInspektorat === 'NO';
+        if (filter === 'FINAL_APPROVED') return r.approvalKatim === 'YES' && r.approvalInspektorat === 'YES';
+        if (filter === 'REJECTED') return r.approvalKatim === 'REJECTED' || r.approvalInspektorat === 'REJECTED';
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding:32px; color:var(--text-muted);">Tidak ada data yang sesuai filter.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const docHtml = r.linkDatadukung
+          ? `<a href="${escapeHtml(r.linkDatadukung)}" target="_blank" rel="noopener" class="doc-link">Buka Bukti &#8599;</a>`
+          : `<span style="color:var(--text-muted); font-size:0.78rem;">Tidak ada</span>`;
+
+        let actionHtml = '';
+        let canSelect = false;
+
+        if (currentUser.role === 'verifikator1') {
+          if (r.approvalInspektorat === 'YES') {
+            actionHtml = `<span class="badge badge-locked">Terkunci (Final)</span>`;
+          } else {
+            canSelect = true;
+            actionHtml = `
+              <button class="mini-btn btn-approve" onclick="verifyRow(${r.no}, 'YES')">Approve V1</button>
+              <button class="mini-btn btn-reject" onclick="verifyRow(${r.no}, 'REJECTED')">Tolak</button>
+              ${r.approvalKatim !== 'NO' ? `<button class="mini-btn btn-reset" onclick="verifyRow(${r.no}, 'NO')">Reset</button>` : ''}
+            `;
+          }
+        } else if (currentUser.role === 'verifikator2') {
+          if (r.approvalKatim !== 'YES') {
+            actionHtml = `<span class="badge badge-locked">Menunggu Katim (V1)</span>`;
+          } else {
+            canSelect = true;
+            actionHtml = `
+              <button class="mini-btn btn-approve" onclick="verifyRow(${r.no}, 'YES')">Sah Auditor</button>
+              <button class="mini-btn btn-reject" onclick="verifyRow(${r.no}, 'REJECTED')">Tolak</button>
+              ${r.approvalInspektorat !== 'NO' ? `<button class="mini-btn btn-reset" onclick="verifyRow(${r.no}, 'NO')">Reset</button>` : ''}
+            `;
+          }
+        }
+
+        const step2Display = (r.approvalKatim !== 'YES' && r.approvalInspektorat === 'NO')
+          ? `<span class="badge badge-locked">Menunggu Tahap 1</span>`
+          : renderBadge(r.approvalInspektorat, 2);
+
+        return `
+          <tr>
+            ${isVerifier ? `<td>${canSelect ? `<input type="checkbox" class="row-chk" value="${r.no}" ${selectedRows.has(String(r.no)) ? 'checked' : ''} onchange="toggleRowSelect('${r.no}', this.checked)" />` : ''}</td>` : ''}
+            <td><strong>${r.no}</strong></td>
+            <td>
+              <div style="font-weight:600;">${escapeHtml(r.nama)}</div>
+              <div style="font-size:0.76rem; color:var(--text-muted);">${escapeHtml(r.nip)}</div>
+            </td>
+            <td style="white-space:nowrap;">${escapeHtml(r.tanggal)}</td>
+            <td>${escapeHtml(r.statusAbsensi)}</td>
+            <td>${docHtml}</td>
+            <td>${renderBadge(r.approvalKatim, 1)}</td>
+            <td>${step2Display}</td>
+            <td style="font-size:0.75rem; color:var(--text-muted); max-width:180px;">${escapeHtml(r.lastEditLogby || '-')}</td>
+            ${isVerifier ? `<td><div class="action-cell">${actionHtml}</div></td>` : ''}
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderTable);
+    document.getElementById('statusFilter').addEventListener('change', renderTable);
+
+    // Selection Logic
+    function toggleRowSelect(no, checked) {
+      if (checked) selectedRows.add(String(no));
+      else selectedRows.delete(String(no));
+      updateSelectedCount();
+    }
+
+    function updateSelectedCount() {
+      document.getElementById('selectedCount').textContent = selectedRows.size;
+    }
+
+    document.getElementById('selectAllChk').addEventListener('change', (e) => {
+      const checkboxes = document.querySelectorAll('.row-chk');
+      checkboxes.forEach(cb => {
+        cb.checked = e.target.checked;
+        toggleRowSelect(cb.value, e.target.checked);
+      });
+    });
+
+    // Single Row Verification
+    async function verifyRow(rowNo, decision) {
+      const action = currentUser.role === 'verifikator1' ? 'verifyStep1' : 'verifyStep2';
+      showToast('Menyimpan keputusan verifikasi...');
+      try {
+        const res = await callApi({
+          action: action,
+          token: authToken,
+          rowNo: rowNo,
+          decision: decision
+        });
+        showToast(res.message);
+        if (res.success) await loadData(true);
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    // Bulk Approve
+    document.getElementById('bulkApproveBtn').addEventListener('click', async () => {
+      if (selectedRows.size === 0) {
+        showToast('Pilih minimal satu baris data terlebih dahulu.');
+        return;
+      }
+      showToast('Memproses persetujuan massal...');
+      try {
+        const res = await callApi({
+          action: 'bulkVerify',
+          token: authToken,
+          rowNos: Array.from(selectedRows),
+          decision: 'YES'
+        });
+        showToast(res.message);
+        if (res.success) await loadData(true);
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    // New Request Modal
+    const newModal = document.getElementById('newModal');
+    document.getElementById('openNewModalBtn').addEventListener('click', () => {
+      newModal.classList.add('open');
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      newModal.classList.remove('open');
+    });
+
+    document.getElementById('newRequestForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitReqBtn');
+      const rawDate = document.getElementById('reqTanggal').value; // YYYY-MM-DD
+      const parts = rawDate.split('-');
+      const formattedDate = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : rawDate;
+
+      const statusAbsensi = document.getElementById('reqStatus').value;
+      const linkDatadukung = document.getElementById('reqLink').value.trim();
+
+      btn.disabled = true;
+      btn.textContent = 'Mengirim...';
+
+      try {
+        const res = await callApi({
+          action: 'submitRequest',
+          token: authToken,
+          data: {
+            tanggal: formattedDate,
+            statusAbsensi: statusAbsensi,
+            linkDatadukung: linkDatadukung
+          }
+        });
+        showToast(res.message);
+        if (res.success) {
+          newModal.classList.remove('open');
+          document.getElementById('newRequestForm').reset();
+          await loadData();
+        }
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Kirim Pengajuan';
+      }
+    });
+  </script>
+</body>
+</html>
