@@ -1209,7 +1209,7 @@
         `ApprovalST • ${roleLabel} • ${currentUser.nama} (${currentUser.nip})`;
 
       document.getElementById('thCheck').style.display = isVerifier ? '' : 'none';
-      document.getElementById('thNo').style.display = isVerifier ? '' : 'none';
+      document.getElementById('thNo').style.display = '';
       document.getElementById('sortNamaTh').style.display = isVerifier ? '' : 'none';
       document.getElementById('bulkActionsGroup').style.display = isVerifier ? 'flex' : 'none';
       document.getElementById('verifikatorEmpGroup').style.display = isVerifier ? 'block' : 'none';
@@ -1226,7 +1226,7 @@
       const tbody = document.getElementById('tableBody');
       const refreshBtn = document.getElementById('refreshBtn');
       const isVerifier = currentUser && (currentUser.role === 'verifikator1' || currentUser.role === 'verifikator2');
-      const colCount = isVerifier ? 9 : 6;
+      const colCount = isVerifier ? 9 : 7;
       const spinStart = Date.now();
 
       refreshBtn.classList.add('is-loading');
@@ -1279,12 +1279,12 @@
 
     function renderBadge(status) {
       if (status === 'YES') {
-        return `<span class="badge badge-yes">&#10003; Approved</span>`;
+        return `<span class="badge badge-yes">&#10003; sudah</span>`;
       }
       if (status === 'REJECTED') {
-        return `<span class="badge badge-rejected">&#10005; Ditolak</span>`;
+        return `<span class="badge badge-rejected">&#10005; ditolak</span>`;
       }
-      return `<span class="badge badge-no">&#9203; Pending</span>`;
+      return `<span class="badge badge-no">&#9203; belum</span>`;
     }
 
     function parseDateToTimestamp(dateStr) {
@@ -1374,7 +1374,7 @@
         });
       }
 
-      const colCount = isVerifier ? 9 : 6;
+      const colCount = isVerifier ? 9 : 7;
       if (filtered.length === 0) {
         tbody.innerHTML = `<tr><td colspan="${colCount}" style="text-align:center; padding:28px; color:var(--text-muted);">Tidak ada data yang sesuai filter.</td></tr>`;
         return;
@@ -1382,7 +1382,7 @@
 
       const logIconSvg = `<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`;
 
-      tbody.innerHTML = filtered.map(r => {
+      tbody.innerHTML = filtered.map((r, idx) => {
         const docHtml = r.linkDatadukung
           ? `<a href="${escapeHtml(r.linkDatadukung)}" target="_blank" rel="noopener" class="doc-link">Buka Bukti &#8599;</a>`
           : `<span style="color:var(--text-muted); font-size:11.5px;">Tidak ada</span>`;
@@ -1395,6 +1395,7 @@
 
         let actionHtml = '';
         let canSelect = false;
+        const isUserVerifiedLocked = !isVerifier && (r.approvalKatim === 'YES' || r.approvalInspektorat === 'YES');
 
         if (currentUser.role === 'verifikator1') {
           if (r.approvalInspektorat === 'YES') {
@@ -1427,17 +1428,15 @@
             `;
           }
         } else {
-          // Regular user: allow edit when not yet approved by Auditor
-          if (r.approvalInspektorat === 'YES') {
-            actionHtml = `<span class="badge badge-locked">Terkunci</span>${logBtnHtml}`;
+          // Regular user: disable edit & show warning if already verified by verifikator1 and/or verifikator2
+          if (isUserVerifiedLocked) {
+            actionHtml = `<button type="button" class="mini-btn btn-edit-disabled" onclick="showToast('sudah diverifikasi tidak bisa edit', 'warning')" title="sudah diverifikasi tidak bisa edit" aria-disabled="true">Edit</button>${logBtnHtml}`;
           } else {
             actionHtml = `<button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})">Edit</button>${logBtnHtml}`;
           }
         }
 
-        const step2Display = (r.approvalKatim !== 'YES' && r.approvalInspektorat === 'NO')
-          ? `<span class="badge badge-locked">Menunggu Katim</span>`
-          : renderBadge(r.approvalInspektorat);
+        const step2Display = renderBadge(r.approvalInspektorat);
 
         const unifiedStatusHtml = `
           <div class="status-stack">
@@ -1453,9 +1452,9 @@
         `;
 
         return `
-          <tr>
+          <tr${isUserVerifiedLocked ? ' class="row-verified-locked"' : ''}>
             ${isVerifier ? `<td style="text-align:center;">${canSelect ? `<input type="checkbox" class="row-chk" value="${r.no}" ${selectedRows.has(String(r.no)) ? 'checked' : ''} onchange="toggleRowSelect('${r.no}', this.checked)" />` : ''}</td>` : ''}
-            ${isVerifier ? `<td class="numeral"><strong>${r.no}</strong></td>` : ''}
+            <td class="numeral"><strong>${isVerifier ? r.no : (idx + 1)}</strong></td>
             ${isVerifier ? `<td>
               <div class="emp-name">${escapeHtml(r.nama)}</div>
               <div class="emp-nip">${escapeHtml(r.nip)}</div>
@@ -1964,6 +1963,12 @@
       const rec = allRecords.find(r => String(r.no) === String(rowNo));
       if (!rec) return;
 
+      const isVerifier = currentUser && (currentUser.role === 'verifikator1' || currentUser.role === 'verifikator2');
+      if (!isVerifier && (rec.approvalKatim === 'YES' || rec.approvalInspektorat === 'YES')) {
+        showToast('sudah diverifikasi tidak bisa edit', 'warning');
+        return;
+      }
+
       document.getElementById('editRowNo').value = rec.no;
       document.getElementById('editRowBadge').textContent = `#${rec.no}`;
 
@@ -1994,6 +1999,12 @@
       e.preventDefault();
       const btn = document.getElementById('submitEditBtn');
       const rowNo = document.getElementById('editRowNo').value;
+      const targetRec = allRecords.find(r => String(r.no) === String(rowNo));
+      const isVerifier = currentUser && (currentUser.role === 'verifikator1' || currentUser.role === 'verifikator2');
+      if (targetRec && !isVerifier && (targetRec.approvalKatim === 'YES' || targetRec.approvalInspektorat === 'YES')) {
+        showToast('sudah diverifikasi tidak bisa edit', 'warning');
+        return;
+      }
       const rawDate = document.getElementById('editTanggal').value;
       const parts = rawDate.split('-');
       const formattedDate = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : rawDate;
@@ -2054,9 +2065,7 @@
       document.getElementById('logPegawai').textContent = `${rec.nama} (${rec.nip})`;
       document.getElementById('logTanggal').textContent = rec.tanggal || '-';
       document.getElementById('logStatusV1').innerHTML = renderBadge(rec.approvalKatim);
-      document.getElementById('logStatusV2').innerHTML = (rec.approvalKatim !== 'YES' && rec.approvalInspektorat === 'NO')
-        ? `<span class="badge badge-locked">Menunggu Katim</span>`
-        : renderBadge(rec.approvalInspektorat);
+      document.getElementById('logStatusV2').innerHTML = renderBadge(rec.approvalInspektorat);
       document.getElementById('logTextContent').textContent = rec.lastEditLogby || 'Belum ada riwayat perubahan.';
 
       logModal.classList.add('open');
