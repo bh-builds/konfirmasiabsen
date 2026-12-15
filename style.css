@@ -151,8 +151,8 @@ html.dark .site-header {
 .header-inner {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 0 24px;
-  height: 64px;
+  padding: 0 16px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -417,7 +417,7 @@ button.logout-btn:hover {
 .page-shell {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 20px 24px 28px;
+  padding: 12px 16px 20px;
 }
 
 .page-intro {
@@ -456,11 +456,11 @@ button.logout-btn:hover {
 .kpi-card {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 14px 18px;
+  padding: 10px 13px;
   transition: border-color 0.15s ease, background-color 0.15s ease;
   min-width: 0;
 }
@@ -623,16 +623,38 @@ input[type="password"] {
 select {
   -webkit-appearance: none;
   appearance: none;
-  padding: 6px 34px 6px 12px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  padding: 5px 34px 5px 11px;
+  background-color: var(--input-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23007376' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 11px center;
+  background-position: right 10px center;
   background-size: 14px 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
   cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+select:hover {
+  border-color: var(--primary-border);
+  background-color: var(--surface-subtle);
+}
+
+select option {
+  background-color: var(--surface);
+  color: var(--text-main);
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
 }
 
 html.dark select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2306B3BC' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.25);
+}
+
+html.dark select:hover {
+  border-color: var(--primary-border);
+  background-color: #162033;
 }
 
 select:focus,
@@ -1654,8 +1676,9 @@ html.dark .status-retry-btn:hover {
   color: #020617;
 }
 
-.refresh-btn.is-loading .ui-icon {
-  animation: spin 0.85s linear infinite;
+.refresh-btn.is-loading .ui-icon,
+.nav-btn.is-loading .ui-icon {
+  animation: spin 0.75s linear infinite;
 }
 
 .spinner {
@@ -1724,7 +1747,7 @@ html.dark .modal-card {
 }
 
 .modal-header {
-  padding: 16px 22px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
@@ -1957,7 +1980,16 @@ html.dark .btn-edit-row:hover {
 }
 
 .sub-modal-card {
-  max-width: 540px;
+  max-width: 520px;
+  max-height: 88vh;
+}
+
+.sub-modal-card form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
 }
 
 .confirm-modal-card {
@@ -1965,7 +1997,13 @@ html.dark .btn-edit-row:hover {
 }
 
 .form-modal-body {
-  padding: 18px 22px;
+  padding: 13px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .form-grid-2 {
@@ -2006,8 +2044,8 @@ html.dark .btn-edit-row:hover {
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  margin-bottom: 14px;
+  gap: 4px;
+  margin-bottom: 10px;
 }
 
 .form-group label {
@@ -2113,7 +2151,7 @@ html.dark .btn-edit-row:hover {
 }
 
 .modal-footer {
-  padding: 12px 22px;
+  padding: 10px 16px;
   border-top: 1px solid var(--border);
   background: var(--surface-subtle);
   display: flex;
@@ -2368,8 +2406,8 @@ html.dark .login-submit-btn:hover {
    Subtle Dashboard Footer
    ========================================================================== */
 .site-footer {
-  margin-top: 20px;
-  padding-top: 14px;
+  margin-top: 12px;
+  padding-top: 10px;
   border-top: 1px solid var(--border);
   text-align: left;
 }
