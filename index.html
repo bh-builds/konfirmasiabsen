@@ -205,33 +205,6 @@
       cursor: not-allowed;
     }
 
-    .config-toggle {
-      margin-top: 18px;
-      text-align: center;
-    }
-
-    .config-toggle button {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      cursor: pointer;
-      text-decoration: underline;
-    }
-
-    .endpoint-box {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.4);
-      border: 1px solid var(--glass-border);
-      display: none;
-    }
-
-    .endpoint-box.open {
-      display: block;
-    }
-
     /* Dashboard Layout */
     .app-container {
       max-width: 1320px;
@@ -635,17 +608,6 @@
           <span>Masuk ke Sistem</span>
         </button>
       </form>
-
-      <div class="config-toggle">
-        <button type="button" id="toggleEndpointBtn">Konfigurasi URL Google Apps Script (/exec)</button>
-      </div>
-      <div class="endpoint-box" id="endpointBox">
-        <div class="form-group" style="margin-bottom:8px;">
-          <label for="gasUrlInput" style="font-size:0.75rem;">Web App Endpoint URL</label>
-          <input type="url" id="gasUrlInput" class="form-control" style="font-size:0.8rem; padding:8px 10px;" placeholder="https://script.google.com/macros/s/.../exec" />
-        </div>
-        <button type="button" class="btn-sm btn-accent" style="width:100%; justify-content:center;" id="saveEndpointBtn">Simpan Endpoint</button>
-      </div>
     </div>
   </div>
 
@@ -806,9 +768,8 @@
     // =========================================================================
     // CONFIGURATION: Ganti URL ini dengan URL Web App Google Apps Script Anda
     // =========================================================================
-    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbys7lAs9wI68g--OKOrr6tteb61bj2xVmsM9UwJTFN-R9vNto_64piCe3eqdGl_Mvp6/exec';
+    const GAS_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID_HERE/exec';
 
-    let GAS_URL = localStorage.getItem('approvalst_gas_url') || DEFAULT_GAS_URL;
     let currentUser = null;
     let authToken = sessionStorage.getItem('approvalst_token') || null;
     let allRecords = [];
@@ -818,8 +779,6 @@
     const loginView = document.getElementById('loginView');
     const dashboardView = document.getElementById('dashboardView');
     const logoutBtn = document.getElementById('logoutBtn');
-    const gasUrlInput = document.getElementById('gasUrlInput');
-    gasUrlInput.value = GAS_URL;
 
     // Theme Toggle
     const themeToggle = document.getElementById('themeToggle');
@@ -836,23 +795,6 @@
       themeLabel.textContent = next === 'dark' ? 'Light' : 'Dark';
     });
 
-    // Endpoint Config Toggle
-    document.getElementById('toggleEndpointBtn').addEventListener('click', () => {
-      document.getElementById('endpointBox').classList.toggle('open');
-    });
-
-    document.getElementById('saveEndpointBtn').addEventListener('click', () => {
-      const val = gasUrlInput.value.trim();
-      if (!val.startsWith('https://script.google.com/')) {
-        showToast('URL harus diawali https://script.google.com/');
-        return;
-      }
-      GAS_URL = val;
-      localStorage.setItem('approvalst_gas_url', val);
-      showToast('Endpoint Google Apps Script tersimpan.');
-      document.getElementById('endpointBox').classList.remove('open');
-    });
-
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -862,7 +804,7 @@
 
     async function callApi(payload) {
       if (!GAS_URL || GAS_URL.includes('YOUR_DEPLOYMENT_ID_HERE')) {
-        throw new Error('Silakan isi URL Web App Google Apps Script terlebih dahulu pada menu Konfigurasi URL.');
+        throw new Error('URL Web App Google Apps Script belum dikonfigurasi pada kode aplikasi (GAS_URL).');
       }
       const res = await fetch(GAS_URL, {
         method: 'POST',
