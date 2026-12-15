@@ -1250,7 +1250,6 @@
         if (Array.isArray(res.users)) {
           mergeEmployees(res.users);
         }
-        mergeEmployees(allRecords);
         updateKpis();
         renderTable();
       } catch (err) {
@@ -1651,14 +1650,13 @@
     }
 
     async function loadEmployeeDirectory() {
-      mergeEmployees(allRecords);
       try {
         const res = await callApi({ action: 'getUsers', token: authToken });
         if (res && res.success && Array.isArray(res.users)) {
           mergeEmployees(res.users);
         }
       } catch (e) {
-        // Fallback silently to records + current user directory
+        // Fallback silently if getUsers fails
       }
     }
 
@@ -1669,7 +1667,6 @@
     const empDropdownMenu = document.getElementById('empDropdownMenu');
 
     function renderEmployeeDropdown(filterText = '') {
-      mergeEmployees(allRecords);
       const q = String(filterText || '').toLowerCase().trim();
       const matches = employeeDirectory.filter(emp =>
         !q ||
@@ -1865,12 +1862,15 @@
 
     // New Request Modal
     const newModal = document.getElementById('newModal');
-    document.getElementById('openNewModalBtn').addEventListener('click', () => {
+    document.getElementById('openNewModalBtn').addEventListener('click', async () => {
       const isVerifier = currentUser && (currentUser.role === 'verifikator1' || currentUser.role === 'verifikator2');
       if (isVerifier) {
         reqTargetNama.value = currentUser.nama || '';
         reqTargetNip.value = currentUser.nip || '';
         reqPegawaiSearch.value = currentUser.nip ? `${currentUser.nama} (${currentUser.nip})` : (currentUser.nama || '');
+        if (employeeDirectory.length <= 1) {
+          await loadEmployeeDirectory();
+        }
         renderEmployeeDropdown('');
       }
       syncCustomSelect('reqStatus');
