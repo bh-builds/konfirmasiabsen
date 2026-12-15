@@ -163,11 +163,17 @@
       font-size: 12px;
     }
 
+    .approval-table thead {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
     .approval-table thead th {
       position: sticky;
       top: 0;
-      z-index: 4;
-      background: var(--table-header-bg);
+      z-index: 10;
+      background-color: var(--table-header-bg);
       color: var(--text-secondary);
       font-size: 11px;
       font-weight: 700;
@@ -200,6 +206,11 @@
 
     .approval-table tbody tr:hover td {
       background-color: var(--primary-light);
+    }
+
+    .approval-table thead th.sortable.active-sort {
+      background-color: var(--table-group-bg);
+      color: var(--primary-text);
     }
 
     .th-sort-wrap {
@@ -633,8 +644,8 @@
         <div class="header-actions">
           <button type="button" class="nav-btn" id="refreshBtn" title="Muat Ulang Data">
             <svg id="refreshIcon" class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="23 4 23 10 17 10"></polyline>
-              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"></path>
+              <polyline points="21 3 21 8 16 8"></polyline>
             </svg>
             <span>Muat Ulang</span>
           </button>
@@ -644,7 +655,7 @@
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <line x1="5" y1="12" x2="19" y2="12"></line>
             </svg>
-            <span>Ajukan Konfirmasi</span>
+            <span>Tambah Konfirmasi</span>
           </button>
 
           <div class="theme-toggle-group" role="group" aria-label="Pilih Tema">
@@ -838,7 +849,7 @@
     <div class="modal-card sub-modal-card">
       <div class="modal-header">
         <div class="modal-title">
-          <h3>Ajukan Konfirmasi Absensi</h3>
+          <h3>Konfirmasi Absensi</h3>
           <span>Lengkapi tanggal, perubahan status absen, keterangan, dan bukti dukung</span>
         </div>
         <button type="button" class="modal-close" id="closeModalBtn" aria-label="Tutup">
@@ -850,6 +861,28 @@
       </div>
       <form id="newRequestForm">
         <div class="form-modal-body">
+          <div class="form-group" id="verifikatorEmpGroup" style="display:none;">
+            <label for="reqPegawaiSearch">Pegawai (Nama / NIP)</label>
+            <div class="emp-dropdown-wrap" id="empDropdownWrap">
+              <div class="emp-search-input-wrap">
+                <span class="emp-input-icon">
+                  <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </span>
+                <input type="text" id="reqPegawaiSearch" placeholder="Cari atau pilih Nama / NIP pegawai..." autocomplete="off" />
+                <button type="button" class="emp-chevron-btn" id="empDropdownToggle" aria-label="Buka daftar pegawai" tabindex="-1">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </button>
+              </div>
+              <input type="hidden" id="reqTargetNip" />
+              <input type="hidden" id="reqTargetNama" />
+              <div class="emp-dropdown-menu" id="empDropdownMenu"></div>
+            </div>
+          </div>
           <div class="form-group">
             <label for="reqTanggal">Tanggal Absensi</label>
             <input type="date" id="reqTanggal" class="numeral" required />
@@ -857,11 +890,36 @@
           <div class="form-group">
             <label for="reqStatus">Status Absen</label>
             <select id="reqStatus" required>
-              <option value="Status Absensi dari Alpa menjadi DL">Status Absensi dari Alpa menjadi DL (Dinas Luar)</option>
-              <option value="Status Absensi dari Alpa menjadi Cuti">Status Absensi dari Alpa menjadi Cuti</option>
-              <option value="Status Absensi dari Alpa menjadi Sakit">Status Absensi dari Alpa menjadi Sakit</option>
-              <option value="Status Absensi dari Alpa menjadi Hadir (Kendala Mesin/Jaringan)">Status Absensi dari Alpa menjadi Hadir (Kendala Mesin/Jaringan)</option>
-              <option value="Status Absensi dari Terlambat menjadi Tepat Waktu (Tugas Kedinasan)">Status Absensi dari Terlambat menjadi Tepat Waktu (Tugas Kedinasan)</option>
+              <option value="Alpa">Alpa</option>
+              <option value="Alpa menjadi Cuti">Alpa menjadi Cuti</option>
+              <option value="Alpa menjadi DL">Alpa menjadi DL</option>
+              <option value="Alpa menjadi Izin">Alpa menjadi Izin</option>
+              <option value="Alpa menjadi presensi">Alpa menjadi presensi</option>
+              <option value="PSW1">PSW1</option>
+              <option value="PSW2">PSW2</option>
+              <option value="PSW4">PSW4</option>
+              <option value="PSW4 menjadi presensi">PSW4 menjadi presensi</option>
+              <option value="TL1">TL1</option>
+              <option value="TL1 menjadi DL">TL1 menjadi DL</option>
+              <option value="TL1 menjadi Izin">TL1 menjadi Izin</option>
+              <option value="TL1 menjadi presensi">TL1 menjadi presensi</option>
+              <option value="TL1, Alpa">TL1, Alpa</option>
+              <option value="TL1, PSW 4 menjadi DL">TL1, PSW 4 menjadi DL</option>
+              <option value="TL1, PSW1">TL1, PSW1</option>
+              <option value="TL1, PSW1 menjadi presensi">TL1, PSW1 menjadi presensi</option>
+              <option value="TL1, PSW4">TL1, PSW4</option>
+              <option value="TL1, PSW4 menjadi presensi">TL1, PSW4 menjadi presensi</option>
+              <option value="TL2">TL2</option>
+              <option value="TL2, PSW2 menjadi presensi">TL2, PSW2 menjadi presensi</option>
+              <option value="TL2, PSW4">TL2, PSW4</option>
+              <option value="TL2, PSW4 menjadi DL">TL2, PSW4 menjadi DL</option>
+              <option value="TL2, PSW4 menjadi presensi">TL2, PSW4 menjadi presensi</option>
+              <option value="TL3">TL3</option>
+              <option value="TL3 menjadi presensi">TL3 menjadi presensi</option>
+              <option value="TL3, PSW">TL3, PSW</option>
+              <option value="TL3, PSW1 menjadi presensi">TL3, PSW1 menjadi presensi</option>
+              <option value="TL3, PSW4">TL3, PSW4</option>
+              <option value="TL3, PSW4 menjadi presensi">TL3, PSW4 menjadi presensi</option>
             </select>
           </div>
           <div class="form-group">
@@ -906,11 +964,36 @@
           <div class="form-group">
             <label for="editStatus">Status Absen</label>
             <select id="editStatus" required>
-              <option value="Status Absensi dari Alpa menjadi DL">Status Absensi dari Alpa menjadi DL (Dinas Luar)</option>
-              <option value="Status Absensi dari Alpa menjadi Cuti">Status Absensi dari Alpa menjadi Cuti</option>
-              <option value="Status Absensi dari Alpa menjadi Sakit">Status Absensi dari Alpa menjadi Sakit</option>
-              <option value="Status Absensi dari Alpa menjadi Hadir (Kendala Mesin/Jaringan)">Status Absensi dari Alpa menjadi Hadir (Kendala Mesin/Jaringan)</option>
-              <option value="Status Absensi dari Terlambat menjadi Tepat Waktu (Tugas Kedinasan)">Status Absensi dari Terlambat menjadi Tepat Waktu (Tugas Kedinasan)</option>
+              <option value="Alpa">Alpa</option>
+              <option value="Alpa menjadi Cuti">Alpa menjadi Cuti</option>
+              <option value="Alpa menjadi DL">Alpa menjadi DL</option>
+              <option value="Alpa menjadi Izin">Alpa menjadi Izin</option>
+              <option value="Alpa menjadi presensi">Alpa menjadi presensi</option>
+              <option value="PSW1">PSW1</option>
+              <option value="PSW2">PSW2</option>
+              <option value="PSW4">PSW4</option>
+              <option value="PSW4 menjadi presensi">PSW4 menjadi presensi</option>
+              <option value="TL1">TL1</option>
+              <option value="TL1 menjadi DL">TL1 menjadi DL</option>
+              <option value="TL1 menjadi Izin">TL1 menjadi Izin</option>
+              <option value="TL1 menjadi presensi">TL1 menjadi presensi</option>
+              <option value="TL1, Alpa">TL1, Alpa</option>
+              <option value="TL1, PSW 4 menjadi DL">TL1, PSW 4 menjadi DL</option>
+              <option value="TL1, PSW1">TL1, PSW1</option>
+              <option value="TL1, PSW1 menjadi presensi">TL1, PSW1 menjadi presensi</option>
+              <option value="TL1, PSW4">TL1, PSW4</option>
+              <option value="TL1, PSW4 menjadi presensi">TL1, PSW4 menjadi presensi</option>
+              <option value="TL2">TL2</option>
+              <option value="TL2, PSW2 menjadi presensi">TL2, PSW2 menjadi presensi</option>
+              <option value="TL2, PSW4">TL2, PSW4</option>
+              <option value="TL2, PSW4 menjadi DL">TL2, PSW4 menjadi DL</option>
+              <option value="TL2, PSW4 menjadi presensi">TL2, PSW4 menjadi presensi</option>
+              <option value="TL3">TL3</option>
+              <option value="TL3 menjadi presensi">TL3 menjadi presensi</option>
+              <option value="TL3, PSW">TL3, PSW</option>
+              <option value="TL3, PSW1 menjadi presensi">TL3, PSW1 menjadi presensi</option>
+              <option value="TL3, PSW4">TL3, PSW4</option>
+              <option value="TL3, PSW4 menjadi presensi">TL3, PSW4 menjadi presensi</option>
             </select>
           </div>
           <div class="form-group">
@@ -983,6 +1066,7 @@
     let currentUser = null;
     let authToken = sessionStorage.getItem('approvalst_token') || null;
     let allRecords = [];
+    let employeeDirectory = [];
     let selectedRows = new Set();
     let sortState = { key: null, dir: 'asc' }; // key: 'nama' | 'tanggal' | null
 
@@ -1129,9 +1213,14 @@
       document.getElementById('thNo').style.display = isVerifier ? '' : 'none';
       document.getElementById('sortNamaTh').style.display = isVerifier ? '' : 'none';
       document.getElementById('bulkActionsGroup').style.display = isVerifier ? 'flex' : 'none';
+      document.getElementById('verifikatorEmpGroup').style.display = isVerifier ? 'block' : 'none';
       document.getElementById('statusFilter').value = 'ALL';
+      syncCustomSelect('statusFilter');
 
       loadData();
+      if (isVerifier) {
+        loadEmployeeDirectory();
+      }
     }
 
     async function loadData(forceRefresh = false) {
@@ -1158,6 +1247,10 @@
           return;
         }
         allRecords = res.records || [];
+        if (Array.isArray(res.users)) {
+          mergeEmployees(res.users);
+        }
+        mergeEmployees(allRecords);
         updateKpis();
         renderTable();
       } catch (err) {
@@ -1529,9 +1622,258 @@
       }
     });
 
+    // =========================================================================
+    // Employee Directory & Searchable Nama / NIP Dropdown (Verifikator Role)
+    // =========================================================================
+    function mergeEmployees(list) {
+      if (!Array.isArray(list)) return;
+      const map = new Map();
+      employeeDirectory.forEach(emp => {
+        const key = `${String(emp.nip || '').trim()}|${String(emp.nama || '').trim().toLowerCase()}`;
+        if (emp.nama) map.set(key, emp);
+      });
+      if (currentUser && currentUser.nama) {
+        const key = `${String(currentUser.nip || '').trim()}|${String(currentUser.nama || '').trim().toLowerCase()}`;
+        map.set(key, { nama: String(currentUser.nama).trim(), nip: String(currentUser.nip || '').trim() });
+      }
+      list.forEach(item => {
+        const nama = String(item.nama || item.Nama || '').trim();
+        const nip = String(item.nip || item.NIP || '').trim();
+        if (!nama) return;
+        const key = `${nip}|${nama.toLowerCase()}`;
+        if (!map.has(key)) {
+          map.set(key, { nama, nip });
+        }
+      });
+      employeeDirectory = Array.from(map.values()).sort((a, b) =>
+        a.nama.localeCompare(b.nama, 'id', { sensitivity: 'base' })
+      );
+    }
+
+    async function loadEmployeeDirectory() {
+      mergeEmployees(allRecords);
+      try {
+        const res = await callApi({ action: 'getUsers', token: authToken });
+        if (res && res.success && Array.isArray(res.users)) {
+          mergeEmployees(res.users);
+        }
+      } catch (e) {
+        // Fallback silently to records + current user directory
+      }
+    }
+
+    const empDropdownWrap = document.getElementById('empDropdownWrap');
+    const reqPegawaiSearch = document.getElementById('reqPegawaiSearch');
+    const reqTargetNip = document.getElementById('reqTargetNip');
+    const reqTargetNama = document.getElementById('reqTargetNama');
+    const empDropdownMenu = document.getElementById('empDropdownMenu');
+
+    function renderEmployeeDropdown(filterText = '') {
+      mergeEmployees(allRecords);
+      const q = String(filterText || '').toLowerCase().trim();
+      const matches = employeeDirectory.filter(emp =>
+        !q ||
+        emp.nama.toLowerCase().includes(q) ||
+        emp.nip.toLowerCase().includes(q)
+      );
+
+      if (matches.length === 0) {
+        empDropdownMenu.innerHTML = `<div class="custom-select-empty">Pegawai tidak ditemukan</div>`;
+        return;
+      }
+
+      empDropdownMenu.innerHTML = matches.map(emp => {
+        const isSelected = reqTargetNip.value === emp.nip && reqTargetNama.value === emp.nama;
+        return `
+          <div class="emp-dropdown-item${isSelected ? ' is-selected' : ''}" data-nama="${escapeHtml(emp.nama)}" data-nip="${escapeHtml(emp.nip)}">
+            <span class="emp-dropdown-item-name">${escapeHtml(emp.nama)}</span>
+            <span class="emp-dropdown-item-nip">${escapeHtml(emp.nip || '-')}</span>
+          </div>
+        `;
+      }).join('');
+
+      empDropdownMenu.querySelectorAll('.emp-dropdown-item').forEach(el => {
+        el.addEventListener('click', () => {
+          const nama = el.getAttribute('data-nama');
+          const nip = el.getAttribute('data-nip');
+          reqTargetNama.value = nama;
+          reqTargetNip.value = nip;
+          reqPegawaiSearch.value = nip ? `${nama} (${nip})` : nama;
+          empDropdownWrap.classList.remove('is-open');
+        });
+      });
+    }
+
+    reqPegawaiSearch.addEventListener('focus', () => {
+      renderEmployeeDropdown('');
+      empDropdownWrap.classList.add('is-open');
+    });
+
+    reqPegawaiSearch.addEventListener('input', () => {
+      reqTargetNama.value = '';
+      reqTargetNip.value = '';
+      renderEmployeeDropdown(reqPegawaiSearch.value);
+      empDropdownWrap.classList.add('is-open');
+    });
+
+    document.getElementById('empDropdownToggle').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !empDropdownWrap.classList.contains('is-open');
+      closeAllCustomDropdowns();
+      if (willOpen) {
+        renderEmployeeDropdown('');
+        empDropdownWrap.classList.add('is-open');
+        reqPegawaiSearch.focus();
+      }
+    });
+
+    // =========================================================================
+    // Beautified Custom Select Dropdown Engine
+    // =========================================================================
+    const customSelectRegistry = new Map();
+
+    function closeAllCustomDropdowns(exceptWrap = null) {
+      document.querySelectorAll('.custom-select-wrap.is-open').forEach(w => {
+        if (w !== exceptWrap) w.classList.remove('is-open');
+      });
+      if (empDropdownWrap && empDropdownWrap !== exceptWrap) {
+        empDropdownWrap.classList.remove('is-open');
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.custom-select-wrap') && !e.target.closest('.emp-dropdown-wrap')) {
+        closeAllCustomDropdowns();
+      }
+    });
+
+    function enhanceSelect(selectEl, options = {}) {
+      if (!selectEl || customSelectRegistry.has(selectEl.id)) return;
+      const searchable = Boolean(options.searchable);
+
+      selectEl.style.display = 'none';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'custom-select-wrap';
+      selectEl.parentNode.insertBefore(wrap, selectEl);
+      wrap.appendChild(selectEl);
+
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'custom-select-trigger';
+      trigger.innerHTML = `
+        <span class="custom-select-label"></span>
+        <svg class="custom-select-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m6 9 6 6 6-6"></path>
+        </svg>
+      `;
+      wrap.appendChild(trigger);
+
+      const menu = document.createElement('div');
+      menu.className = 'custom-select-menu';
+
+      let searchBoxInput = null;
+      if (searchable) {
+        const searchBox = document.createElement('div');
+        searchBox.className = 'custom-select-search-box';
+        searchBox.innerHTML = `
+          <span class="custom-select-search-icon">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input type="text" class="custom-select-search-input" placeholder="Cari status absen..." />
+        `;
+        menu.appendChild(searchBox);
+        searchBoxInput = searchBox.querySelector('input');
+        searchBoxInput.addEventListener('click', (e) => e.stopPropagation());
+        searchBoxInput.addEventListener('input', () => renderOptions(searchBoxInput.value));
+      }
+
+      const listEl = document.createElement('div');
+      listEl.className = 'custom-select-options';
+      menu.appendChild(listEl);
+      wrap.appendChild(menu);
+
+      function renderOptions(filter = '') {
+        const q = String(filter || '').toLowerCase().trim();
+        const opts = Array.from(selectEl.options);
+        const filtered = opts.filter(opt => !q || opt.textContent.toLowerCase().includes(q));
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<div class="custom-select-empty">Pilihan tidak ditemukan</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(opt => {
+          const selected = opt.value === selectEl.value;
+          return `
+            <div class="custom-select-option${selected ? ' is-selected' : ''}" data-value="${escapeHtml(opt.value)}">
+              <span>${escapeHtml(opt.textContent)}</span>
+              <svg class="opt-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('.custom-select-option').forEach(item => {
+          item.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectEl.value = item.getAttribute('data-value');
+            selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+            sync();
+            wrap.classList.remove('is-open');
+          });
+        });
+      }
+
+      function sync() {
+        const selectedOpt = selectEl.options[selectEl.selectedIndex];
+        trigger.querySelector('.custom-select-label').textContent = selectedOpt ? selectedOpt.textContent : 'Pilih...';
+        renderOptions(searchBoxInput ? searchBoxInput.value : '');
+      }
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = !wrap.classList.contains('is-open');
+        closeAllCustomDropdowns(wrap);
+        if (willOpen) {
+          if (searchBoxInput) searchBoxInput.value = '';
+          renderOptions('');
+          wrap.classList.add('is-open');
+          if (searchBoxInput) setTimeout(() => searchBoxInput.focus(), 10);
+        } else {
+          wrap.classList.remove('is-open');
+        }
+      });
+
+      selectEl.addEventListener('change', sync);
+      customSelectRegistry.set(selectEl.id, { sync });
+      sync();
+    }
+
+    function syncCustomSelect(id) {
+      const entry = customSelectRegistry.get(id);
+      if (entry) entry.sync();
+    }
+
+    enhanceSelect(document.getElementById('statusFilter'), { searchable: false });
+    enhanceSelect(document.getElementById('reqStatus'), { searchable: true });
+    enhanceSelect(document.getElementById('editStatus'), { searchable: true });
+
     // New Request Modal
     const newModal = document.getElementById('newModal');
     document.getElementById('openNewModalBtn').addEventListener('click', () => {
+      const isVerifier = currentUser && (currentUser.role === 'verifikator1' || currentUser.role === 'verifikator2');
+      if (isVerifier) {
+        reqTargetNama.value = currentUser.nama || '';
+        reqTargetNip.value = currentUser.nip || '';
+        reqPegawaiSearch.value = currentUser.nip ? `${currentUser.nama} (${currentUser.nip})` : (currentUser.nama || '');
+        renderEmployeeDropdown('');
+      }
+      syncCustomSelect('reqStatus');
       newModal.classList.add('open');
     });
     document.getElementById('closeModalBtn').addEventListener('click', () => {
@@ -1552,6 +1894,31 @@
       const keterangan = document.getElementById('reqKeterangan').value.trim();
       const linkDatadukung = document.getElementById('reqLink').value.trim();
 
+      const isVerifier = currentUser && (currentUser.role === 'verifikator1' || currentUser.role === 'verifikator2');
+      let targetNama = currentUser.nama;
+      let targetNip = currentUser.nip;
+
+      if (isVerifier) {
+        if (reqTargetNama.value && reqTargetNip.value) {
+          targetNama = reqTargetNama.value;
+          targetNip = reqTargetNip.value;
+        } else {
+          const typed = reqPegawaiSearch.value.trim();
+          const matched = employeeDirectory.find(emp =>
+            `${emp.nama} (${emp.nip})`.toLowerCase() === typed.toLowerCase() ||
+            emp.nama.toLowerCase() === typed.toLowerCase() ||
+            emp.nip.toLowerCase() === typed.toLowerCase()
+          );
+          if (!matched) {
+            showToast('Pilih Nama / NIP pegawai dari daftar dropdown terlebih dahulu.', 'warning');
+            reqPegawaiSearch.focus();
+            return;
+          }
+          targetNama = matched.nama;
+          targetNip = matched.nip;
+        }
+      }
+
       btn.disabled = true;
       btn.textContent = 'Mengirim...';
 
@@ -1560,6 +1927,10 @@
           action: 'submitRequest',
           token: authToken,
           data: {
+            nama: targetNama,
+            nip: targetNip,
+            targetNama: targetNama,
+            targetNip: targetNip,
             tanggal: formattedDate,
             statusAbsensi: statusAbsensi,
             keterangan: keterangan,
@@ -1570,6 +1941,7 @@
         if (res.success) {
           newModal.classList.remove('open');
           document.getElementById('newRequestForm').reset();
+          syncCustomSelect('reqStatus');
           await loadData(true);
         }
       } catch (err) {
@@ -1612,6 +1984,7 @@
         editStatusSelect.appendChild(customOpt);
       }
       editStatusSelect.value = rec.statusAbsensi;
+      syncCustomSelect('editStatus');
       document.getElementById('editKeterangan').value = rec.keterangan || '';
       document.getElementById('editLink').value = rec.linkDatadukung || '';
 

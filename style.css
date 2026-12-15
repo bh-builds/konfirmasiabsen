@@ -1099,7 +1099,7 @@ th.sortable:hover {
 }
 
 th.sortable.active-sort {
-  background-color: var(--primary-light);
+  background-color: var(--table-group-bg);
   color: var(--primary-text);
 }
 
@@ -2741,4 +2741,349 @@ html.dark .login-submit-btn:hover {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+
+/* ==========================================================================
+   Beautified Custom Dropdown & Searchable Employee Selector
+   ========================================================================== */
+.custom-select-wrap {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.approval-filters .custom-select-wrap {
+  width: auto;
+  min-width: 225px;
+}
+
+.custom-select-trigger {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 34px 6px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--input-bg);
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: inherit;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+html.dark .custom-select-trigger {
+  box-shadow: 0 1px 3px rgba(2, 6, 23, 0.35);
+}
+
+.custom-select-trigger:hover {
+  border-color: var(--primary-border);
+  background-color: var(--surface-subtle);
+}
+
+html.dark .custom-select-trigger:hover {
+  background-color: #162033;
+}
+
+.custom-select-wrap.is-open .custom-select-trigger,
+.custom-select-trigger:focus-visible {
+  outline: none;
+  border-color: var(--primary-text);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.custom-select-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1 1 auto;
+}
+
+.custom-select-arrow {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  color: var(--primary-text);
+  pointer-events: none;
+  transition: transform 0.18s ease;
+  flex-shrink: 0;
+}
+
+.custom-select-wrap.is-open .custom-select-arrow {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.custom-select-menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  min-width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.18), 0 4px 10px -2px rgba(15, 23, 42, 0.08);
+  z-index: 90;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  animation: dropdownFadeIn 0.14s ease-out;
+}
+
+html.dark .custom-select-menu {
+  background: #131c31;
+  border-color: #334155;
+  box-shadow: 0 14px 32px -6px rgba(2, 6, 23, 0.65), 0 4px 12px -2px rgba(2, 6, 23, 0.45);
+}
+
+.custom-select-wrap.is-open .custom-select-menu {
+  display: flex;
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.custom-select-search-box {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+  position: relative;
+}
+
+html.dark .custom-select-search-box {
+  background: #0f172a;
+}
+
+.custom-select-search-input {
+  width: 100%;
+  min-height: 31px !important;
+  padding: 4px 10px 4px 28px !important;
+  font-size: 12px !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--border-strong) !important;
+  background-color: var(--input-bg) !important;
+  color: var(--text-main) !important;
+}
+
+.custom-select-search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.custom-select-options {
+  max-height: 225px;
+  overflow-y: auto;
+  padding: 4px;
+  overscroll-behavior: contain;
+}
+
+.custom-select-options::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-select-options::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.custom-select-option {
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.custom-select-option:hover {
+  background-color: var(--primary-light);
+  color: var(--primary-text);
+}
+
+.custom-select-option.is-selected {
+  background-color: var(--primary-light);
+  color: var(--primary-text);
+  font-weight: 700;
+}
+
+.custom-select-option .opt-check {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--primary-text);
+  opacity: 0;
+}
+
+.custom-select-option.is-selected .opt-check {
+  opacity: 1;
+}
+
+.custom-select-empty {
+  padding: 12px 10px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* Employee Searchable Dropdown Model inside Modal */
+.emp-dropdown-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.emp-search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.emp-search-input-wrap .emp-input-icon {
+  position: absolute;
+  left: 10px;
+  color: var(--primary-text);
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.emp-search-input-wrap input[type="text"] {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 34px 6px 32px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--input-bg);
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.emp-search-input-wrap input[type="text"]:focus {
+  border-color: var(--primary-text);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.emp-chevron-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: var(--primary-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: transform 0.18s ease, background-color 0.15s ease;
+}
+
+.emp-chevron-btn:hover {
+  background: var(--primary-light);
+}
+
+.emp-dropdown-wrap.is-open .emp-chevron-btn svg {
+  transform: rotate(180deg);
+}
+
+.emp-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.18), 0 4px 10px -2px rgba(15, 23, 42, 0.08);
+  z-index: 95;
+  max-height: 210px;
+  overflow-y: auto;
+  padding: 4px;
+  display: none;
+  animation: dropdownFadeIn 0.14s ease-out;
+}
+
+html.dark .emp-dropdown-menu {
+  background: #131c31;
+  border-color: #334155;
+  box-shadow: 0 14px 32px -6px rgba(2, 6, 23, 0.65);
+}
+
+.emp-dropdown-wrap.is-open .emp-dropdown-menu {
+  display: block;
+}
+
+.emp-dropdown-item {
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  transition: background-color 0.12s ease;
+}
+
+.emp-dropdown-item:hover,
+.emp-dropdown-item.is-selected {
+  background: var(--primary-light);
+}
+
+.emp-dropdown-item-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.emp-dropdown-item.is-selected .emp-dropdown-item-name {
+  color: var(--primary-text);
+}
+
+.emp-dropdown-item-nip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Circular SVG continuous spin on Muat Ulang */
+@keyframes svgSpin360 {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+#refreshBtn.is-loading #refreshIcon,
+.refresh-btn.is-loading .ui-icon,
+.nav-btn.is-loading .ui-icon {
+  animation: svgSpin360 0.75s linear infinite !important;
+  transform-origin: center center;
 }
