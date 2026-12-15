@@ -9,45 +9,55 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-hover: #115e59;
-      --accent: #14b8a6;
-      --bg-base: #0b1120;
-      --bg-gradient: radial-gradient(circle at 15% 15%, rgba(20, 184, 166, 0.16), transparent 40%),
-                     radial-gradient(circle at 85% 80%, rgba(14, 165, 233, 0.14), transparent 45%),
-                     #0b1120;
-      --glass-bg: rgba(17, 25, 40, 0.78);
-      --glass-card: rgba(30, 41, 59, 0.58);
-      --glass-border: rgba(255, 255, 255, 0.11);
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --input-bg: rgba(15, 23, 42, 0.75);
-      --table-hover: rgba(20, 184, 166, 0.08);
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      --success: #10b981;
-      --warning: #f59e0b;
-      --danger: #ef4444;
-      --info: #38bdf8;
+      /* Core Palette: #006d77, #83c5be, #edf6f9, #ffddd2, #e29578 */
+      --teal-deep: #006d77;
+      --teal-deep-hover: #00545c;
+      --seafoam: #83c5be;
+      --ice-mist: #edf6f9;
+      --soft-peach: #ffddd2;
+      --terracotta: #e29578;
+
+      --primary: #006d77;
+      --primary-hover: #00545c;
+      --accent: #83c5be;
+      --bg-base: #06181b;
+      --bg-gradient: radial-gradient(circle at 14% 14%, rgba(0, 109, 119, 0.36), transparent 44%),
+                     radial-gradient(circle at 86% 82%, rgba(226, 149, 120, 0.14), transparent 46%),
+                     #06181b;
+      --glass-bg: rgba(9, 32, 36, 0.82);
+      --glass-card: rgba(14, 46, 51, 0.62);
+      --glass-border: rgba(131, 197, 190, 0.18);
+      --text-main: #edf6f9;
+      --text-muted: #9ec8c3;
+      --input-bg: rgba(6, 24, 27, 0.78);
+      --table-hover: rgba(131, 197, 190, 0.09);
+      --thead-bg: rgba(6, 24, 27, 0.72);
+      --shadow: 0 12px 32px rgba(0, 12, 14, 0.45);
+      --success: #83c5be;
+      --warning: #e29578;
+      --danger: #e29578;
+      --info: #83c5be;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
     }
 
     [data-theme="light"] {
-      --primary: #0d9488;
-      --primary-hover: #0f766e;
-      --accent: #0d9488;
-      --bg-base: #f0fdfa;
-      --bg-gradient: radial-gradient(circle at 15% 15%, rgba(20, 184, 166, 0.14), transparent 45%),
-                     radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.12), transparent 45%),
-                     #f1f5f9;
-      --glass-bg: rgba(255, 255, 255, 0.86);
-      --glass-card: rgba(255, 255, 255, 0.78);
-      --glass-border: rgba(15, 23, 42, 0.1);
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --input-bg: rgba(255, 255, 255, 0.92);
-      --table-hover: rgba(13, 148, 136, 0.07);
-      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --primary: #006d77;
+      --primary-hover: #00545c;
+      --accent: #006d77;
+      --bg-base: #edf6f9;
+      --bg-gradient: radial-gradient(circle at 14% 14%, rgba(131, 197, 190, 0.34), transparent 48%),
+                     radial-gradient(circle at 86% 82%, rgba(255, 221, 210, 0.55), transparent 50%),
+                     #edf6f9;
+      --glass-bg: rgba(255, 255, 255, 0.88);
+      --glass-card: rgba(237, 246, 249, 0.82);
+      --glass-border: rgba(0, 109, 119, 0.16);
+      --text-main: #06292d;
+      --text-muted: #3c686d;
+      --input-bg: rgba(255, 255, 255, 0.95);
+      --table-hover: rgba(131, 197, 190, 0.18);
+      --thead-bg: rgba(237, 246, 249, 0.95);
+      --shadow: 0 10px 28px rgba(0, 109, 119, 0.10);
     }
 
     * {
@@ -90,19 +100,19 @@
 
     .icon-btn:hover {
       background: var(--primary);
-      color: #fff;
+      color: var(--ice-mist);
       border-color: var(--primary);
     }
 
     .icon-btn.danger-btn {
-      color: #ef4444;
-      border-color: rgba(239, 68, 68, 0.32);
+      color: var(--terracotta);
+      border-color: rgba(226, 149, 120, 0.42);
     }
 
     .icon-btn.danger-btn:hover {
-      background: #ef4444;
-      color: #fff;
-      border-color: #ef4444;
+      background: var(--terracotta);
+      color: #1f0e08;
+      border-color: var(--terracotta);
     }
 
     /* Login Container */
@@ -141,7 +151,7 @@
       gap: 8px;
       padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(20, 184, 166, 0.15);
+      background: rgba(131, 197, 190, 0.18);
       color: var(--accent);
       font-size: 0.76rem;
       font-weight: 600;
@@ -223,7 +233,7 @@
       border: none;
       border-radius: 12px;
       background: var(--primary);
-      color: #ffffff;
+      color: var(--ice-mist);
       font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
@@ -295,9 +305,11 @@
       letter-spacing: 0.04em;
     }
 
-    .role-user { background: rgba(56, 189, 248, 0.18); color: #38bdf8; }
-    .role-verifikator1 { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
-    .role-verifikator2 { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+    .role-user { background: rgba(131, 197, 190, 0.20); color: var(--accent); }
+    .role-verifikator1 { background: rgba(226, 149, 120, 0.22); color: var(--terracotta); }
+    .role-verifikator2 { background: rgba(0, 109, 119, 0.28); color: var(--seafoam); border: 1px solid rgba(131, 197, 190, 0.35); }
+    [data-theme="light"] .role-verifikator2 { background: rgba(0, 109, 119, 0.14); color: var(--teal-deep); }
+    [data-theme="light"] .role-verifikator1 { background: rgba(226, 149, 120, 0.28); color: #9c4627; }
 
     /* Workflow Banner */
     .workflow-bar {
@@ -322,14 +334,24 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
+      background: var(--teal-deep);
+      color: var(--ice-mist);
       font-weight: 700;
       font-size: 0.85rem;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+    }
+
+    .step-num.step-2 {
+      background: var(--terracotta);
+      color: #1f0e08;
+    }
+
+    .step-num.step-3 {
+      background: var(--seafoam);
+      color: #06292d;
     }
 
     .step-info h4 { font-size: 0.85rem; font-weight: 600; }
@@ -363,6 +385,13 @@
       font-size: 1.65rem;
       font-weight: 700;
     }
+
+    .kpi-v1 { color: var(--terracotta); }
+    .kpi-v2 { color: var(--soft-peach); }
+    .kpi-approved { color: var(--seafoam); }
+    [data-theme="light"] .kpi-v1 { color: #b8532e; }
+    [data-theme="light"] .kpi-v2 { color: #c96c49; }
+    [data-theme="light"] .kpi-approved { color: var(--teal-deep); }
 
     /* Toolbar */
     .toolbar-card {
@@ -421,15 +450,39 @@
     }
 
     .btn-sm:hover { border-color: var(--accent); }
-    .btn-accent { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-accent { background: var(--primary); color: var(--ice-mist); border-color: var(--primary); }
     .btn-accent:hover { background: var(--primary-hover); }
-    .btn-approve { background: rgba(16, 185, 129, 0.16); color: #10b981; border-color: rgba(16, 185, 129, 0.35); }
-    .btn-approve:hover { background: #10b981; color: #fff; }
-    .btn-reject { background: rgba(239, 68, 68, 0.15); color: #ef4444; border-color: rgba(239, 68, 68, 0.35); }
-    .btn-reject:hover { background: #ef4444; color: #fff; }
-    .btn-edit { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border-color: rgba(56, 189, 248, 0.35); }
-    .btn-edit:hover { background: #0284c7; color: #fff; }
-    .btn-reset { background: rgba(148, 163, 184, 0.15); color: var(--text-muted); }
+
+    .btn-approve { background: rgba(0, 109, 119, 0.28); color: var(--seafoam); border-color: rgba(131, 197, 190, 0.45); }
+    .btn-approve:hover { background: var(--teal-deep); color: var(--ice-mist); }
+    [data-theme="light"] .btn-approve { background: rgba(0, 109, 119, 0.12); color: var(--teal-deep); border-color: rgba(0, 109, 119, 0.35); }
+    [data-theme="light"] .btn-approve:hover { background: var(--teal-deep); color: var(--ice-mist); }
+
+    .btn-reject { background: rgba(226, 149, 120, 0.18); color: var(--terracotta); border-color: rgba(226, 149, 120, 0.42); }
+    .btn-reject:hover { background: var(--terracotta); color: #1f0e08; }
+    [data-theme="light"] .btn-reject { color: #9c4627; }
+
+    .btn-edit { background: rgba(131, 197, 190, 0.16); color: var(--seafoam); border-color: rgba(131, 197, 190, 0.35); }
+    .btn-edit:hover { background: var(--seafoam); color: #06292d; }
+    [data-theme="light"] .btn-edit { background: rgba(131, 197, 190, 0.28); color: var(--teal-deep); }
+
+    .btn-reset { background: rgba(255, 221, 210, 0.12); color: var(--text-muted); border-color: var(--glass-border); }
+    .btn-reset:hover { background: rgba(255, 221, 210, 0.24); color: var(--text-main); }
+
+    .btn-log {
+      background: rgba(237, 246, 249, 0.08);
+      color: var(--text-muted);
+      border-color: var(--glass-border);
+      padding: 6px 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-log:hover {
+      background: var(--primary);
+      color: var(--ice-mist);
+      border-color: var(--primary);
+    }
 
     /* Refresh SVG spin animation */
     @keyframes spinRefresh {
@@ -463,7 +516,7 @@
     }
 
     thead th {
-      background: rgba(15, 23, 42, 0.45);
+      background: var(--thead-bg);
       color: var(--text-muted);
       font-weight: 600;
       text-align: left;
@@ -472,12 +525,36 @@
       white-space: nowrap;
     }
 
-    [data-theme="light"] thead th {
-      background: rgba(241, 245, 249, 0.9);
+    thead th.sortable {
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    thead th.sortable:hover {
+      color: var(--text-main);
+      background: var(--table-hover);
+    }
+
+    .th-sort-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sort-icon {
+      opacity: 0.55;
+      transition: opacity 0.18s ease, color 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    thead th.sortable.active-sort .sort-icon {
+      opacity: 1;
+      color: var(--accent);
     }
 
     tbody td {
-      padding: 13px 14px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--glass-border);
       vertical-align: middle;
     }
@@ -486,21 +563,56 @@
       background: var(--table-hover);
     }
 
+    .col-keterangan {
+      width: 210px;
+      max-width: 210px;
+      min-width: 165px;
+      white-space: normal;
+      line-height: 1.38;
+      font-size: 0.82rem;
+    }
+
+    .status-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      align-items: flex-start;
+    }
+
+    .status-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+    }
+
+    .status-stage-tag {
+      color: var(--text-muted);
+      font-weight: 600;
+      min-width: 48px;
+    }
+
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
+      gap: 4px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 600;
       white-space: nowrap;
     }
 
-    .badge-yes { background: rgba(16, 185, 129, 0.18); color: #10b981; }
-    .badge-no { background: rgba(245, 158, 11, 0.18); color: #f59e0b; }
-    .badge-rejected { background: rgba(239, 68, 68, 0.18); color: #ef4444; }
-    .badge-locked { background: rgba(148, 163, 184, 0.16); color: var(--text-muted); }
+    .badge-yes { background: rgba(131, 197, 190, 0.22); color: var(--seafoam); }
+    [data-theme="light"] .badge-yes { background: rgba(0, 109, 119, 0.14); color: var(--teal-deep); }
+
+    .badge-no { background: rgba(255, 221, 210, 0.18); color: var(--soft-peach); }
+    [data-theme="light"] .badge-no { background: rgba(255, 221, 210, 0.72); color: #8c3f22; }
+
+    .badge-rejected { background: rgba(226, 149, 120, 0.24); color: var(--terracotta); }
+    [data-theme="light"] .badge-rejected { background: rgba(226, 149, 120, 0.34); color: #8c381a; }
+
+    .badge-locked { background: rgba(131, 197, 190, 0.10); color: var(--text-muted); }
 
     .doc-link {
       color: var(--accent);
@@ -509,6 +621,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      white-space: nowrap;
     }
 
     .doc-link:hover { text-decoration: underline; }
@@ -540,7 +653,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
+      background: rgba(2, 12, 14, 0.74);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
@@ -574,8 +687,35 @@
       background: none;
       border: none;
       color: var(--text-muted);
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       cursor: pointer;
+      line-height: 1;
+    }
+
+    .log-detail-box {
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .log-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--glass-border);
+      font-size: 0.8rem;
+    }
+
+    .log-meta-label {
+      color: var(--text-muted);
+      font-size: 0.73rem;
+      margin-bottom: 2px;
     }
 
     /* Toast */
@@ -583,9 +723,9 @@
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: #0f172a;
-      color: #f8fafc;
-      border: 1px solid var(--glass-border);
+      background: var(--teal-deep);
+      color: var(--ice-mist);
+      border: 1px solid var(--seafoam);
       padding: 12px 18px;
       border-radius: 12px;
       font-size: 0.85rem;
@@ -604,8 +744,8 @@
     .spinner {
       width: 16px;
       height: 16px;
-      border: 2px solid rgba(255,255,255,0.3);
-      border-top-color: #fff;
+      border: 2px solid rgba(237, 246, 249, 0.35);
+      border-top-color: var(--ice-mist);
       border-radius: 50%;
       animation: spin 0.7s linear infinite;
       display: inline-block;
@@ -731,14 +871,14 @@
         </div>
       </div>
       <div class="step-card">
-        <div class="step-num numeral" style="background:#d97706;">2</div>
+        <div class="step-num step-2 numeral">2</div>
         <div class="step-info">
           <h4>Verifikator 1 (Katim)</h4>
           <span>Pemeriksaan &amp; persetujuan tahap pertama</span>
         </div>
       </div>
       <div class="step-card">
-        <div class="step-num numeral" style="background:#059669;">3</div>
+        <div class="step-num step-3 numeral">3</div>
         <div class="step-info">
           <h4>Verifikator 2 (Auditor)</h4>
           <span>Audit &amp; pengesahan akhir setelah Katim</span>
@@ -754,15 +894,15 @@
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Menunggu Verifikator 1</div>
-        <div class="kpi-val numeral" style="color:#fbbf24;" id="kpiPendingV1">0</div>
+        <div class="kpi-val numeral kpi-v1" id="kpiPendingV1">0</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Menunggu verifikasi Auditor</div>
-        <div class="kpi-val numeral" style="color:#38bdf8;" id="kpiPendingV2">0</div>
+        <div class="kpi-val numeral kpi-v2" id="kpiPendingV2">0</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Disetujui Final</div>
-        <div class="kpi-val numeral" style="color:#10b981;" id="kpiApproved">0</div>
+        <div class="kpi-val numeral kpi-approved" id="kpiApproved">0</div>
       </div>
     </div>
 
@@ -792,19 +932,33 @@
             <tr>
               <th style="width:36px;" id="thCheck"><input type="checkbox" id="selectAllChk" /></th>
               <th>No</th>
-              <th>Pegawai &amp; NIP</th>
-              <th>Tanggal</th>
-              <th>Keterangan Perubahan</th>
+              <th class="sortable" id="sortNamaTh" title="Urutkan berdasarkan Nama">
+                <span class="th-sort-wrap">
+                  <span>Pegawai &amp; NIP</span>
+                  <svg id="sortIconNama" class="sort-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 15l5 5 5-5"></path>
+                    <path d="M7 9l5-5 5 5"></path>
+                  </svg>
+                </span>
+              </th>
+              <th class="sortable" id="sortTanggalTh" title="Urutkan berdasarkan Tanggal">
+                <span class="th-sort-wrap">
+                  <span>Tanggal</span>
+                  <svg id="sortIconTanggal" class="sort-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 15l5 5 5-5"></path>
+                    <path d="M7 9l5-5 5 5"></path>
+                  </svg>
+                </span>
+              </th>
+              <th class="col-keterangan">Keterangan</th>
               <th>Data Dukung</th>
-              <th>Tahap 1 (Katim)</th>
-              <th>Tahap 2 (Auditor)</th>
-              <th>Log Terakhir</th>
+              <th>Status</th>
               <th>Aksi</th>
             </tr>
           </thead>
           <tbody id="tableBody">
             <tr>
-              <td colspan="10" style="text-align:center; padding:32px; color:var(--text-muted);">Memuat data absensi...</td>
+              <td colspan="8" style="text-align:center; padding:32px; color:var(--text-muted);">Memuat data absensi...</td>
             </tr>
           </tbody>
         </table>
@@ -875,6 +1029,38 @@
     </div>
   </div>
 
+  <!-- MODAL LOG DETAIL -->
+  <div class="modal-backdrop" id="logModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Riwayat Log <span id="logRowBadge" class="numeral" style="color:var(--accent); font-size:0.95rem;"></span></h3>
+        <button class="close-modal" id="closeLogModalBtn">&times;</button>
+      </div>
+      <div class="log-detail-box">
+        <div class="log-meta-grid">
+          <div>
+            <div class="log-meta-label">Pegawai</div>
+            <div id="logPegawai" style="font-weight:600;">-</div>
+          </div>
+          <div>
+            <div class="log-meta-label">Tanggal Absensi</div>
+            <div id="logTanggal" class="numeral" style="font-weight:600;">-</div>
+          </div>
+          <div>
+            <div class="log-meta-label">Tahap 1 (Katim)</div>
+            <div id="logStatusV1">-</div>
+          </div>
+          <div>
+            <div class="log-meta-label">Tahap 2 (Auditor)</div>
+            <div id="logStatusV2">-</div>
+          </div>
+        </div>
+        <div class="log-meta-label">Log Aktivitas Terakhir</div>
+        <div id="logTextContent" style="font-weight:500; word-break:break-word;">-</div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -887,6 +1073,7 @@
     let authToken = sessionStorage.getItem('approvalst_token') || null;
     let allRecords = [];
     let selectedRows = new Set();
+    let sortState = { key: null, dir: 'asc' }; // key: 'nama' | 'tanggal' | null
 
     // Elements
     const loginView = document.getElementById('loginView');
@@ -1036,7 +1223,7 @@
       refreshBtn.disabled = true;
 
       if (allRecords.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding:32px; color:var(--text-muted);">Mengambil data dari Google Sheets...</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:32px; color:var(--text-muted);">Mengambil data dari Google Sheets...</td></tr>';
       }
       selectedRows.clear();
       updateSelectedCount();
@@ -1052,7 +1239,7 @@
         updateKpis();
         renderTable();
       } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:24px; color:#ef4444;">${err.message}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--terracotta);">${err.message}</td></tr>`;
       } finally {
         refreshIcon.classList.remove('spinning');
         refreshBtn.disabled = false;
@@ -1073,7 +1260,7 @@
       document.getElementById('kpiApproved').textContent = approved;
     }
 
-    function renderBadge(status, step) {
+    function renderBadge(status) {
       if (status === 'YES') {
         return `<span class="badge badge-yes">&#10003; Approved</span>`;
       }
@@ -1083,13 +1270,62 @@
       return `<span class="badge badge-no">&#9203; Pending</span>`;
     }
 
+    function parseDateToTimestamp(dateStr) {
+      const parts = String(dateStr || '').trim().split('/');
+      if (parts.length === 3) {
+        const d = parseInt(parts[0], 10);
+        const m = parseInt(parts[1], 10) - 1;
+        const y = parseInt(parts[2], 10);
+        const dt = new Date(y, m, d);
+        if (!isNaN(dt.getTime())) return dt.getTime();
+      }
+      const fallback = Date.parse(dateStr);
+      return isNaN(fallback) ? 0 : fallback;
+    }
+
+    function updateSortHeaderUI() {
+      const thNama = document.getElementById('sortNamaTh');
+      const thTanggal = document.getElementById('sortTanggalTh');
+      const iconNama = document.getElementById('sortIconNama');
+      const iconTanggal = document.getElementById('sortIconTanggal');
+
+      const neutralSvg = '<path d="M7 15l5 5 5-5"></path><path d="M7 9l5-5 5 5"></path>';
+      const ascSvg = '<path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path>';
+      const descSvg = '<path d="M12 5v14"></path><path d="M19 12l-7 7-7-7"></path>';
+
+      thNama.classList.toggle('active-sort', sortState.key === 'nama');
+      thTanggal.classList.toggle('active-sort', sortState.key === 'tanggal');
+
+      iconNama.innerHTML = sortState.key === 'nama'
+        ? (sortState.dir === 'asc' ? ascSvg : descSvg)
+        : neutralSvg;
+
+      iconTanggal.innerHTML = sortState.key === 'tanggal'
+        ? (sortState.dir === 'asc' ? ascSvg : descSvg)
+        : neutralSvg;
+    }
+
+    function toggleSort(key) {
+      if (sortState.key === key) {
+        sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
+      } else {
+        sortState.key = key;
+        sortState.dir = 'asc';
+      }
+      updateSortHeaderUI();
+      renderTable();
+    }
+
+    document.getElementById('sortNamaTh').addEventListener('click', () => toggleSort('nama'));
+    document.getElementById('sortTanggalTh').addEventListener('click', () => toggleSort('tanggal'));
+
     function renderTable() {
       const tbody = document.getElementById('tableBody');
       const query = document.getElementById('searchInput').value.toLowerCase().trim();
       const filter = document.getElementById('statusFilter').value;
       const isVerifier = (currentUser.role === 'verifikator1' || currentUser.role === 'verifikator2');
 
-      const filtered = allRecords.filter(r => {
+      let filtered = allRecords.filter(r => {
         const matchSearch = !query ||
           r.nama.toLowerCase().includes(query) ||
           r.nip.toLowerCase().includes(query) ||
@@ -1105,58 +1341,91 @@
         return true;
       });
 
+      if (sortState.key) {
+        const factor = sortState.dir === 'asc' ? 1 : -1;
+        filtered = [...filtered].sort((a, b) => {
+          if (sortState.key === 'nama') {
+            return a.nama.localeCompare(b.nama, 'id', { sensitivity: 'base' }) * factor;
+          }
+          if (sortState.key === 'tanggal') {
+            return (parseDateToTimestamp(a.tanggal) - parseDateToTimestamp(b.tanggal)) * factor;
+          }
+          return 0;
+        });
+      }
+
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding:32px; color:var(--text-muted);">Tidak ada data yang sesuai filter.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:32px; color:var(--text-muted);">Tidak ada data yang sesuai filter.</td></tr>';
         return;
       }
+
+      const logIconSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`;
 
       tbody.innerHTML = filtered.map(r => {
         const docHtml = r.linkDatadukung
           ? `<a href="${escapeHtml(r.linkDatadukung)}" target="_blank" rel="noopener" class="doc-link">Buka Bukti &#8599;</a>`
           : `<span style="color:var(--text-muted); font-size:0.78rem;">Tidak ada</span>`;
 
+        const logBtnHtml = `<button type="button" class="mini-btn btn-log" onclick="openLogModal(${r.no})" title="Lihat Log Terakhir" aria-label="Lihat Log Terakhir">${logIconSvg}</button>`;
+
         let actionHtml = '';
         let canSelect = false;
 
         if (currentUser.role === 'verifikator1') {
           if (r.approvalInspektorat === 'YES') {
-            actionHtml = `<span class="badge badge-locked">Terkunci (Final)</span>`;
+            actionHtml = `<span class="badge badge-locked">Terkunci</span>${logBtnHtml}`;
           } else {
             canSelect = true;
             actionHtml = `
-              <button class="mini-btn btn-approve" onclick="verifyRow(${r.no}, 'YES')">Approve V1</button>
+              <button class="mini-btn btn-approve" onclick="verifyRow(${r.no}, 'YES')">Approve</button>
               <button class="mini-btn btn-reject" onclick="verifyRow(${r.no}, 'REJECTED')">Tolak</button>
               ${r.approvalKatim !== 'NO' ? `<button class="mini-btn btn-reset" onclick="verifyRow(${r.no}, 'NO')">Reset</button>` : ''}
               <button class="mini-btn btn-edit" onclick="openEditModal(${r.no})">Edit</button>
+              ${logBtnHtml}
             `;
           }
         } else if (currentUser.role === 'verifikator2') {
           if (r.approvalKatim !== 'YES') {
             actionHtml = `
-              <span class="badge badge-locked">Menunggu Katim (V1)</span>
+              <span class="badge badge-locked">Menunggu Katim</span>
               <button class="mini-btn btn-edit" onclick="openEditModal(${r.no})">Edit</button>
+              ${logBtnHtml}
             `;
           } else {
             canSelect = true;
             actionHtml = `
-              <button class="mini-btn btn-approve" onclick="verifyRow(${r.no}, 'YES')">Sah Auditor</button>
+              <button class="mini-btn btn-approve" onclick="verifyRow(${r.no}, 'YES')">Approve</button>
               <button class="mini-btn btn-reject" onclick="verifyRow(${r.no}, 'REJECTED')">Tolak</button>
               ${r.approvalInspektorat !== 'NO' ? `<button class="mini-btn btn-reset" onclick="verifyRow(${r.no}, 'NO')">Reset</button>` : ''}
               <button class="mini-btn btn-edit" onclick="openEditModal(${r.no})">Edit</button>
+              ${logBtnHtml}
             `;
           }
         } else {
-          // Regular user: allow edit when not yet approved by Auditor (Step 2)
+          // Regular user: allow edit when not yet approved by Auditor
           if (r.approvalInspektorat === 'YES') {
-            actionHtml = `<span class="badge badge-locked">Terkunci (Final)</span>`;
+            actionHtml = `<span class="badge badge-locked">Terkunci</span>${logBtnHtml}`;
           } else {
-            actionHtml = `<button class="mini-btn btn-edit" onclick="openEditModal(${r.no})">Edit</button>`;
+            actionHtml = `<button class="mini-btn btn-edit" onclick="openEditModal(${r.no})">Edit</button>${logBtnHtml}`;
           }
         }
 
         const step2Display = (r.approvalKatim !== 'YES' && r.approvalInspektorat === 'NO')
-          ? `<span class="badge badge-locked">Menunggu Tahap 1</span>`
-          : renderBadge(r.approvalInspektorat, 2);
+          ? `<span class="badge badge-locked">Menunggu Katim</span>`
+          : renderBadge(r.approvalInspektorat);
+
+        const unifiedStatusHtml = `
+          <div class="status-stack">
+            <div class="status-row">
+              <span class="status-stage-tag">Katim</span>
+              ${renderBadge(r.approvalKatim)}
+            </div>
+            <div class="status-row">
+              <span class="status-stage-tag">Auditor</span>
+              ${step2Display}
+            </div>
+          </div>
+        `;
 
         return `
           <tr>
@@ -1167,11 +1436,9 @@
               <div class="numeral" style="font-size:0.76rem; color:var(--text-muted);">${escapeHtml(r.nip)}</div>
             </td>
             <td class="numeral" style="white-space:nowrap;">${escapeHtml(r.tanggal)}</td>
-            <td>${escapeHtml(r.statusAbsensi)}</td>
+            <td class="col-keterangan">${escapeHtml(r.statusAbsensi)}</td>
             <td>${docHtml}</td>
-            <td>${renderBadge(r.approvalKatim, 1)}</td>
-            <td>${step2Display}</td>
-            <td style="font-size:0.75rem; color:var(--text-muted); max-width:190px;">${escapeHtml(r.lastEditLogby || '-')}</td>
+            <td>${unifiedStatusHtml}</td>
             <td><div class="action-cell">${actionHtml}</div></td>
           </tr>
         `;
@@ -1222,14 +1489,12 @@
       const target = allRecords.find(r => String(r.no) === String(rowNo));
       if (!target) return;
 
-      // Snapshot previous state for rollback on error
       const prevSnapshot = {
         approvalKatim: target.approvalKatim,
         approvalInspektorat: target.approvalInspektorat,
         lastEditLogby: target.lastEditLogby
       };
 
-      // Apply immediate optimistic UI update
       if (isV1) {
         target.approvalKatim = decision;
         target.lastEditLogby = formatNowLog('V1', decision);
@@ -1336,7 +1601,7 @@
     document.getElementById('newRequestForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('submitReqBtn');
-      const rawDate = document.getElementById('reqTanggal').value; // YYYY-MM-DD
+      const rawDate = document.getElementById('reqTanggal').value;
       const parts = rawDate.split('-');
       const formattedDate = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : rawDate;
 
@@ -1370,7 +1635,7 @@
       }
     });
 
-    // Edit Request Modal (Available for regular users & verifiers)
+    // Edit Request Modal
     const editModal = document.getElementById('editModal');
     document.getElementById('closeEditModalBtn').addEventListener('click', () => {
       editModal.classList.remove('open');
@@ -1383,7 +1648,6 @@
       document.getElementById('editRowNo').value = rec.no;
       document.getElementById('editRowBadge').textContent = `#${rec.no}`;
 
-      // Convert dd/MM/yyyy to YYYY-MM-DD for <input type="date">
       const dateParts = String(rec.tanggal).split('/');
       if (dateParts.length === 3) {
         document.getElementById('editTanggal').value = `${dateParts[2]}-${dateParts[1].padStart(2, '0')}-${dateParts[0].padStart(2, '0')}`;
@@ -1450,6 +1714,35 @@
         btn.disabled = false;
         btn.textContent = 'Simpan Perubahan';
       }
+    });
+
+    // Log Detail Modal
+    const logModal = document.getElementById('logModal');
+    document.getElementById('closeLogModalBtn').addEventListener('click', () => {
+      logModal.classList.remove('open');
+    });
+
+    function openLogModal(rowNo) {
+      const rec = allRecords.find(r => String(r.no) === String(rowNo));
+      if (!rec) return;
+
+      document.getElementById('logRowBadge').textContent = `#${rec.no}`;
+      document.getElementById('logPegawai').textContent = `${rec.nama} (${rec.nip})`;
+      document.getElementById('logTanggal').textContent = rec.tanggal || '-';
+      document.getElementById('logStatusV1').innerHTML = renderBadge(rec.approvalKatim);
+      document.getElementById('logStatusV2').innerHTML = (rec.approvalKatim !== 'YES' && rec.approvalInspektorat === 'NO')
+        ? `<span class="badge badge-locked">Menunggu Katim</span>`
+        : renderBadge(rec.approvalInspektorat);
+      document.getElementById('logTextContent').textContent = rec.lastEditLogby || 'Belum ada riwayat perubahan.';
+
+      logModal.classList.add('open');
+    }
+
+    // Close modals when clicking backdrop
+    [newModal, editModal, logModal].forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('open');
+      });
     });
   </script>
 </body>
