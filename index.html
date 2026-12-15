@@ -219,12 +219,14 @@
       gap: 5px;
     }
 
-    /* Compact width for Status Absen column */
+    /* Compact width for Status Absen column (80% of original 165px/135px) */
     .col-status-absen {
-      width: 165px;
-      max-width: 165px;
-      min-width: 135px;
+      width: 132px;
+      max-width: 132px;
+      min-width: 108px;
       white-space: normal;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
       line-height: 1.35;
       font-size: 11.5px;
       color: var(--text-main);
@@ -838,13 +840,14 @@
               <th class="col-status-absen">Status Absen</th>
               <th class="col-keterangan-text">Keterangan</th>
               <th>Data Dukung</th>
-              <th>Status Verifikasi</th>
+              <th style="text-align:center; white-space:nowrap;">Verif.1</th>
+              <th style="text-align:center; white-space:nowrap;">Verif.2</th>
               <th>Aksi</th>
             </tr>
           </thead>
           <tbody id="tableBody">
             <tr>
-              <td colspan="9" style="text-align:center; padding:36px; color:var(--text-muted);">Memuat data absensi...</td>
+              <td colspan="10" style="text-align:center; padding:36px; color:var(--text-muted);">Memuat data absensi...</td>
             </tr>
           </tbody>
         </table>
@@ -1280,7 +1283,7 @@
       const tbody = document.getElementById('tableBody');
       const refreshBtn = document.getElementById('refreshBtn');
       const isVerifier = currentUser && (currentUser.role === 'verifikator1' || currentUser.role === 'verifikator2');
-      const colCount = isVerifier ? 9 : 7;
+      const colCount = isVerifier ? 10 : 8;
       const spinStart = Date.now();
 
       refreshBtn.classList.add('is-loading');
@@ -1428,13 +1431,11 @@
         });
       }
 
-      const colCount = isVerifier ? 9 : 7;
+      const colCount = isVerifier ? 10 : 8;
       if (filtered.length === 0) {
         tbody.innerHTML = `<tr><td colspan="${colCount}" style="text-align:center; padding:28px; color:var(--text-muted);">Tidak ada data yang sesuai filter.</td></tr>`;
         return;
       }
-
-      const logIconSvg = `<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`;
 
       tbody.innerHTML = filtered.map((r, idx) => {
         const docHtml = r.linkDatadukung
@@ -1445,15 +1446,13 @@
           ? escapeHtml(r.keterangan)
           : `<span style="color:var(--text-muted);">-</span>`;
 
-        const logBtnHtml = `<button type="button" class="mini-btn btn-log" onclick="openLogModal(${r.no})" title="Lihat Log Terakhir" aria-label="Lihat Log Terakhir">${logIconSvg}</button>`;
-
         let actionHtml = '';
         let canSelect = false;
         const isUserVerifiedLocked = !isVerifier && (r.approvalKatim === 'YES' || r.approvalInspektorat === 'YES');
 
         if (currentUser.role === 'verifikator1') {
           if (r.approvalInspektorat === 'YES') {
-            actionHtml = `<span class="badge badge-locked">Terkunci</span>${logBtnHtml}`;
+            actionHtml = `<span class="badge badge-locked">Terkunci</span>`;
           } else {
             canSelect = true;
             actionHtml = `
@@ -1461,7 +1460,6 @@
               <button type="button" class="mini-btn btn-reject" onclick="verifyRow(${r.no}, 'REJECTED')">Tolak</button>
               ${r.approvalKatim !== 'NO' ? `<button type="button" class="mini-btn btn-reset" onclick="verifyRow(${r.no}, 'NO')">Reset</button>` : ''}
               <button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})">Edit</button>
-              ${logBtnHtml}
             `;
           }
         } else if (currentUser.role === 'verifikator2') {
@@ -1469,7 +1467,6 @@
             actionHtml = `
               <span class="badge badge-locked">Menunggu Katim</span>
               <button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})">Edit</button>
-              ${logBtnHtml}
             `;
           } else {
             canSelect = true;
@@ -1478,32 +1475,19 @@
               <button type="button" class="mini-btn btn-reject" onclick="verifyRow(${r.no}, 'REJECTED')">Tolak</button>
               ${r.approvalInspektorat !== 'NO' ? `<button type="button" class="mini-btn btn-reset" onclick="verifyRow(${r.no}, 'NO')">Reset</button>` : ''}
               <button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})">Edit</button>
-              ${logBtnHtml}
             `;
           }
         } else {
           // Regular user: disable edit & show warning if already verified by verifikator1 and/or verifikator2
           if (isUserVerifiedLocked) {
-            actionHtml = `<button type="button" class="mini-btn btn-edit-disabled" onclick="showToast('sudah diverifikasi tidak bisa edit', 'warning')" title="sudah diverifikasi tidak bisa edit" aria-disabled="true">Edit</button>${logBtnHtml}`;
+            actionHtml = `<button type="button" class="mini-btn btn-edit-disabled" onclick="showToast('sudah diverifikasi tidak bisa edit', 'warning')" title="sudah diverifikasi tidak bisa edit" aria-disabled="true">Edit</button>`;
           } else {
-            actionHtml = `<button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})">Edit</button>${logBtnHtml}`;
+            actionHtml = `<button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})">Edit</button>`;
           }
         }
 
-        const step2Display = renderBadge(r.approvalInspektorat);
-
-        const unifiedStatusHtml = `
-          <div class="status-stack">
-            <div class="status-row">
-              <span class="status-stage-tag">Verifikator 1</span>
-              ${renderBadge(r.approvalKatim)}
-            </div>
-            <div class="status-row">
-              <span class="status-stage-tag">Verifikator 2</span>
-              ${step2Display}
-            </div>
-          </div>
-        `;
+        const verif1BadgeHtml = renderBadge(r.approvalKatim);
+        const verif2BadgeHtml = renderBadge(r.approvalInspektorat);
 
         return `
           <tr${isUserVerifiedLocked ? ' class="row-verified-locked"' : ''}>
@@ -1517,7 +1501,8 @@
             <td class="col-status-absen">${escapeHtml(r.statusAbsensi)}</td>
             <td class="col-keterangan-text">${keteranganHtml}</td>
             <td>${docHtml}</td>
-            <td>${unifiedStatusHtml}</td>
+            <td style="text-align:center;">${verif1BadgeHtml}</td>
+            <td style="text-align:center;">${verif2BadgeHtml}</td>
             <td><div class="action-cell">${actionHtml}</div></td>
           </tr>
         `;
