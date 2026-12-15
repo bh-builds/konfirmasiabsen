@@ -544,6 +544,9 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
       }
+      .kpi-strip-4 .kpi-card.highlight {
+        grid-column: auto;
+      }
     }
   </style>
 </head>
@@ -586,7 +589,7 @@
       <form id="loginForm">
         <div class="form-group">
           <label for="username">Username</label>
-          <input type="text" id="username" placeholder="Masukkan username (mis. nuhi, ir4, andrie)" required autocomplete="username" />
+          <input type="text" id="username" placeholder="Masukkan username" required autocomplete="username" />
         </div>
         <div class="form-group">
           <label for="password">Password</label>
@@ -632,12 +635,8 @@
 
           <div class="header-divider"></div>
 
-          <div class="user-role-badge" id="dispRoleWrapper">
-            <strong id="dispNama" style="color:var(--text-main);">-</strong>
-            <span>&bull;</span>
-            <span id="dispRoleBadge">-</span>
-            <span>&bull;</span>
-            <span id="dispNip" class="numeral">-</span>
+          <div class="user-role-badge" id="dispRoleWrapper" title="">
+            <span id="dispUsername" class="user-role-badge-text">-</span>
           </div>
         </div>
 
@@ -1190,11 +1189,8 @@
       loginView.style.display = 'none';
       dashboardView.style.display = 'block';
 
-      document.getElementById('dispNama').textContent = currentUser.nama;
-      document.getElementById('dispNip').textContent = currentUser.nip;
-
-      const badge = document.getElementById('dispRoleBadge');
       const wrapper = document.getElementById('dispRoleWrapper');
+      const usernameEl = document.getElementById('dispUsername');
       const isVerifier = (currentUser.role === 'verifikator1' || currentUser.role === 'verifikator2');
       wrapper.classList.toggle('is-admin', isVerifier);
 
@@ -1204,7 +1200,10 @@
       } else if (currentUser.role === 'verifikator2') {
         roleLabel = 'Verifikator 2 (Auditor)';
       }
-      badge.textContent = roleLabel;
+
+      const displayUsername = currentUser.username || currentUser.nama || '-';
+      usernameEl.textContent = displayUsername;
+      wrapper.title = `${displayUsername} • ${roleLabel}`;
 
       document.getElementById('footerInfoText').textContent =
         `ApprovalST • ${roleLabel} • ${currentUser.nama} (${currentUser.nip})`;
