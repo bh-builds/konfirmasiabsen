@@ -355,8 +355,9 @@
     }
 
     .mini-btn {
+      width: 28px;
       height: 28px;
-      padding: 0 9px;
+      padding: 0;
       border-radius: 6px;
       font-size: 11.5px;
       font-weight: 600;
@@ -373,6 +374,15 @@
 
     .mini-btn:disabled {
       opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-reset:disabled,
+    .btn-reset:disabled:hover {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      border-color: var(--border);
+      opacity: 0.5;
       cursor: not-allowed;
     }
 
@@ -1450,39 +1460,46 @@
         let canSelect = false;
         const isUserVerifiedLocked = !isVerifier && (r.approvalKatim === 'YES' || r.approvalInspektorat === 'YES');
 
+        const iconApprove = `<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+        const iconReject = `<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+        const iconReset = `<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>`;
+        const iconEdit = `<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>`;
+
         if (currentUser.role === 'verifikator1') {
           if (r.approvalInspektorat === 'YES') {
             actionHtml = `<span class="badge badge-locked">Terkunci</span>`;
           } else {
             canSelect = true;
+            const canResetV1 = r.approvalKatim !== 'NO';
             actionHtml = `
-              <button type="button" class="mini-btn btn-approve" onclick="verifyRow(${r.no}, 'YES')">Approve</button>
-              <button type="button" class="mini-btn btn-reject" onclick="verifyRow(${r.no}, 'REJECTED')">Tolak</button>
-              ${r.approvalKatim !== 'NO' ? `<button type="button" class="mini-btn btn-reset" onclick="verifyRow(${r.no}, 'NO')">Reset</button>` : ''}
-              <button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})">Edit</button>
+              <button type="button" class="mini-btn btn-approve" onclick="verifyRow(${r.no}, 'YES')" title="Approve" aria-label="Approve">${iconApprove}</button>
+              <button type="button" class="mini-btn btn-reject" onclick="verifyRow(${r.no}, 'REJECTED')" title="Tolak" aria-label="Tolak">${iconReject}</button>
+              <button type="button" class="mini-btn btn-reset" ${canResetV1 ? `onclick="verifyRow(${r.no}, 'NO')"` : 'disabled'} title="Reset" aria-label="Reset">${iconReset}</button>
+              <button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})" title="Edit" aria-label="Edit">${iconEdit}</button>
             `;
           }
         } else if (currentUser.role === 'verifikator2') {
           if (r.approvalKatim !== 'YES') {
             actionHtml = `
               <span class="badge badge-locked">Menunggu Katim</span>
-              <button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})">Edit</button>
+              <button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})" title="Edit" aria-label="Edit">${iconEdit}</button>
             `;
           } else {
             canSelect = true;
+            const canResetV2 = r.approvalInspektorat !== 'NO';
             actionHtml = `
-              <button type="button" class="mini-btn btn-approve" onclick="verifyRow(${r.no}, 'YES')">Approve</button>
-              <button type="button" class="mini-btn btn-reject" onclick="verifyRow(${r.no}, 'REJECTED')">Tolak</button>
-              ${r.approvalInspektorat !== 'NO' ? `<button type="button" class="mini-btn btn-reset" onclick="verifyRow(${r.no}, 'NO')">Reset</button>` : ''}
-              <button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})">Edit</button>
+              <button type="button" class="mini-btn btn-approve" onclick="verifyRow(${r.no}, 'YES')" title="Approve" aria-label="Approve">${iconApprove}</button>
+              <button type="button" class="mini-btn btn-reject" onclick="verifyRow(${r.no}, 'REJECTED')" title="Tolak" aria-label="Tolak">${iconReject}</button>
+              <button type="button" class="mini-btn btn-reset" ${canResetV2 ? `onclick="verifyRow(${r.no}, 'NO')"` : 'disabled'} title="Reset" aria-label="Reset">${iconReset}</button>
+              <button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})" title="Edit" aria-label="Edit">${iconEdit}</button>
             `;
           }
         } else {
           // Regular user: disable edit & show warning if already verified by verifikator1 and/or verifikator2
           if (isUserVerifiedLocked) {
-            actionHtml = `<button type="button" class="mini-btn btn-edit-disabled" onclick="showToast('sudah diverifikasi tidak bisa edit', 'warning')" title="sudah diverifikasi tidak bisa edit" aria-disabled="true">Edit</button>`;
+            actionHtml = `<button type="button" class="mini-btn btn-edit-disabled" onclick="showToast('sudah diverifikasi tidak bisa edit', 'warning')" title="sudah diverifikasi tidak bisa edit" aria-label="Edit (Terkunci)" aria-disabled="true">${iconEdit}</button>`;
           } else {
-            actionHtml = `<button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})">Edit</button>`;
+            actionHtml = `<button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})" title="Edit" aria-label="Edit">${iconEdit}</button>`;
           }
         }
 
