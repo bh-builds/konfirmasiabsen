@@ -656,7 +656,7 @@
 
         <div class="header-actions" id="headerActionsMenu">
           <div class="header-menu-item header-menu-theme">
-            <span class="mobile-menu-label">Tema Tampilan</span>
+            <span class="mobile-menu-label">Tema</span>
             <div class="theme-toggle-group" role="group" aria-label="Pilih Tema">
               <button type="button" class="theme-toggle-btn" data-theme-choice="light" title="Mode Terang" aria-label="Mode Terang">
                 <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -672,38 +672,42 @@
             </div>
           </div>
 
-          <button type="button" class="nav-btn" id="refreshBtn" title="Muat Ulang Data">
-            <svg id="refreshIcon" class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"></path>
-              <polyline points="21 3 21 8 16 8"></polyline>
-            </svg>
-            <span>Muat Ulang</span>
-          </button>
+          <div class="menu-divider" aria-hidden="true"></div>
 
-          <button type="button" class="refresh-btn" id="openNewModalBtn">
-            <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="refresh-btn is-menu-primary" id="openNewModalBtn">
+            <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <line x1="5" y1="12" x2="19" y2="12"></line>
             </svg>
             <span>Tambah Konfirmasi</span>
           </button>
 
+          <button type="button" class="nav-btn" id="refreshBtn" title="Muat Ulang Data">
+            <svg id="refreshIcon" class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"></path>
+              <polyline points="21 3 21 8 16 8"></polyline>
+            </svg>
+            <span>Muat Ulang</span>
+          </button>
+
+          <button type="button" class="logout-btn" id="logoutBtn" title="Keluar">
+            <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+              <line x1="12" y1="2" x2="12" y2="12"></line>
+            </svg>
+            <span>Keluar</span>
+          </button>
+
+          <div class="menu-divider" aria-hidden="true"></div>
+
           <div class="user-role-badge" id="dispRoleWrapper" title="">
-            <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
               <circle cx="12" cy="7" r="4"></circle>
             </svg>
             <span id="dispUsername" class="user-role-badge-text">-</span>
+            <span id="dispRoleSuffix" class="user-role-suffix"></span>
           </div>
-
-          <button type="button" class="logout-btn" id="logoutBtn" title="Keluar">
-            <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-              <polyline points="16 17 21 12 16 7"></polyline>
-              <line x1="21" y1="12" x2="9" y2="12"></line>
-            </svg>
-            <span>Logout</span>
-          </button>
         </div>
       </div>
     </header>
@@ -1208,6 +1212,8 @@
 
       const displayUsername = currentUser.username || currentUser.nama || '-';
       usernameEl.textContent = displayUsername;
+      const roleSuffixEl = document.getElementById('dispRoleSuffix');
+      if (roleSuffixEl) roleSuffixEl.textContent = `(${roleLabel})`;
       wrapper.title = `${displayUsername} • ${roleLabel}`;
 
       document.getElementById('footerInfoText').textContent =

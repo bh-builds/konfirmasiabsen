@@ -3132,7 +3132,7 @@ html.dark .emp-dropdown-menu {
 }
 
 /* ==========================================================================
-   Beautified Responsive Hamburger Menu (Mobile & Tablet <= 991px)
+   Clean & Simple Responsive Hamburger Menu (Mobile & Tablet <= 991px)
    ========================================================================== */
 .hamburger-btn {
   display: none;
@@ -3141,18 +3141,18 @@ html.dark .emp-dropdown-menu {
   width: 38px;
   height: 38px;
   padding: 0;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
-  background: var(--surface-subtle);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: transparent;
   color: var(--text-main);
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .hamburger-btn:hover {
-  background: var(--primary-light);
-  border-color: var(--primary-border);
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
   color: var(--primary-text);
 }
 
@@ -3160,13 +3160,12 @@ html.dark .emp-dropdown-menu {
   background: var(--primary-light);
   border-color: var(--primary-border);
   color: var(--primary-text);
-  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .hamburger-box {
   position: relative;
-  width: 18px;
-  height: 14px;
+  width: 17px;
+  height: 13px;
   display: inline-flex;
   flex-direction: column;
   justify-content: space-between;
@@ -3178,12 +3177,12 @@ html.dark .emp-dropdown-menu {
   height: 2px;
   border-radius: 999px;
   background-color: currentColor;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
   transform-origin: center;
 }
 
 .site-header.menu-open .hamburger-line:nth-child(1) {
-  transform: translateY(6px) rotate(45deg);
+  transform: translateY(5.5px) rotate(45deg);
 }
 
 .site-header.menu-open .hamburger-line:nth-child(2) {
@@ -3192,7 +3191,7 @@ html.dark .emp-dropdown-menu {
 }
 
 .site-header.menu-open .hamburger-line:nth-child(3) {
-  transform: translateY(-6px) rotate(-45deg);
+  transform: translateY(-5.5px) rotate(-45deg);
 }
 
 .header-menu-item {
@@ -3200,7 +3199,9 @@ html.dark .emp-dropdown-menu {
   align-items: center;
 }
 
-.mobile-menu-label {
+.mobile-menu-label,
+.menu-divider,
+.user-role-suffix {
   display: none;
 }
 
@@ -3225,64 +3226,149 @@ html.dark .emp-dropdown-menu {
   .site-header .header-actions {
     display: none;
     position: absolute;
-    top: calc(100% + 6px);
+    top: calc(100% + 8px);
     right: 14px;
     left: auto;
-    width: min(320px, calc(100vw - 28px));
+    width: min(264px, calc(100vw - 28px));
     flex-direction: column;
     align-items: stretch;
-    gap: 8px;
-    padding: 12px;
+    gap: 2px;
+    padding: 8px;
     background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-top: 2px solid var(--brand-teal);
-    border-radius: var(--radius-lg);
-    box-shadow: 0 18px 38px -8px rgba(15, 23, 42, 0.24), 0 6px 16px -4px rgba(15, 23, 42, 0.10);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
     z-index: 60;
-    animation: menuDropIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: menuDropIn 0.16s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   html.dark .site-header .header-actions {
     background: #0f172a;
-    border-color: #334155;
-    border-top-color: var(--brand-cyan);
-    box-shadow: 0 20px 42px -8px rgba(2, 6, 23, 0.72), 0 6px 16px -4px rgba(2, 6, 23, 0.45);
+    border-color: #1e293b;
+    box-shadow: 0 18px 38px -8px rgba(2, 6, 23, 0.72), 0 6px 14px -4px rgba(2, 6, 23, 0.45);
   }
 
   .site-header.menu-open .header-actions {
     display: flex;
   }
 
+  .menu-divider {
+    display: block;
+    height: 1px;
+    margin: 5px 4px;
+    background: var(--border);
+  }
+
   .header-menu-theme {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 6px 10px;
-    border-radius: var(--radius-sm);
-    background: var(--surface-subtle);
-    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 10px;
+    background: transparent;
+    border: none;
   }
 
   .mobile-menu-label {
     display: inline-block;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 500;
     color: var(--text-secondary);
   }
 
+  /* Clean, flat, borderless row items matching the reference popup */
   .site-header .header-actions .nav-btn,
   .site-header .header-actions .refresh-btn,
-  .site-header .header-actions .user-role-badge,
-  .site-header .header-actions .logout-btn {
+  .site-header .header-actions .logout-btn,
+  .site-header .header-actions .user-role-badge {
     width: 100%;
     max-width: 100%;
-    min-height: 38px;
+    min-height: 40px;
     justify-content: flex-start;
+    gap: 11px;
     padding: 8px 12px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-main);
+    position: relative;
   }
 
+  .site-header .header-actions .nav-btn:hover,
+  .site-header .header-actions .refresh-btn:hover,
+  .site-header .header-actions .logout-btn:hover {
+    background: var(--surface-subtle);
+  }
+
+  /* Active/Primary item pill highlight with left accent bar (like 'Rekap' in reference) */
+  .site-header .header-actions .refresh-btn.is-menu-primary {
+    background: var(--primary-light);
+    color: var(--primary-text);
+    font-weight: 600;
+  }
+
+  .site-header .header-actions .refresh-btn.is-menu-primary::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--brand-teal);
+  }
+
+  html.dark .site-header .header-actions .refresh-btn.is-menu-primary::before {
+    background: var(--brand-cyan);
+  }
+
+  .site-header .header-actions .refresh-btn.is-menu-primary:hover {
+    background: var(--primary-light);
+    filter: brightness(0.97);
+  }
+
+  /* Clean red Logout / Keluar item */
+  .site-header .header-actions .logout-btn {
+    color: var(--danger-text);
+  }
+
+  .site-header .header-actions .logout-btn:hover {
+    background: var(--danger-bg);
+  }
+
+  /* Clean bottom user row: icon + username + muted (Role) */
   .site-header .header-actions .user-role-badge {
-    order: 0;
+    min-height: 38px;
+    padding: 7px 12px;
+    gap: 10px;
+    color: var(--text-main);
+    font-weight: 500;
+    cursor: default;
+  }
+
+  .site-header .header-actions .user-role-badge.is-admin {
+    background: transparent;
+    color: var(--text-main);
+  }
+
+  .site-header .header-actions .user-role-badge .ui-icon {
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .site-header .header-actions .user-role-badge-text {
+    flex: 0 1 auto;
+  }
+
+  .user-role-suffix {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    white-space: nowrap;
   }
 }
 
