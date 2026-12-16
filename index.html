@@ -914,38 +914,7 @@
           </div>
           <div class="form-group">
             <label for="reqStatus">Status Absen</label>
-            <select id="reqStatus" required>
-              <option value="Alpa">Alpa</option>
-              <option value="Alpa menjadi Cuti">Alpa menjadi Cuti</option>
-              <option value="Alpa menjadi DL">Alpa menjadi DL</option>
-              <option value="Alpa menjadi Izin">Alpa menjadi Izin</option>
-              <option value="Alpa menjadi presensi">Alpa menjadi presensi</option>
-              <option value="PSW1">PSW1</option>
-              <option value="PSW2">PSW2</option>
-              <option value="PSW4">PSW4</option>
-              <option value="PSW4 menjadi presensi">PSW4 menjadi presensi</option>
-              <option value="TL1">TL1</option>
-              <option value="TL1 menjadi DL">TL1 menjadi DL</option>
-              <option value="TL1 menjadi Izin">TL1 menjadi Izin</option>
-              <option value="TL1 menjadi presensi">TL1 menjadi presensi</option>
-              <option value="TL1, Alpa">TL1, Alpa</option>
-              <option value="TL1, PSW 4 menjadi DL">TL1, PSW 4 menjadi DL</option>
-              <option value="TL1, PSW1">TL1, PSW1</option>
-              <option value="TL1, PSW1 menjadi presensi">TL1, PSW1 menjadi presensi</option>
-              <option value="TL1, PSW4">TL1, PSW4</option>
-              <option value="TL1, PSW4 menjadi presensi">TL1, PSW4 menjadi presensi</option>
-              <option value="TL2">TL2</option>
-              <option value="TL2, PSW2 menjadi presensi">TL2, PSW2 menjadi presensi</option>
-              <option value="TL2, PSW4">TL2, PSW4</option>
-              <option value="TL2, PSW4 menjadi DL">TL2, PSW4 menjadi DL</option>
-              <option value="TL2, PSW4 menjadi presensi">TL2, PSW4 menjadi presensi</option>
-              <option value="TL3">TL3</option>
-              <option value="TL3 menjadi presensi">TL3 menjadi presensi</option>
-              <option value="TL3, PSW">TL3, PSW</option>
-              <option value="TL3, PSW1 menjadi presensi">TL3, PSW1 menjadi presensi</option>
-              <option value="TL3, PSW4">TL3, PSW4</option>
-              <option value="TL3, PSW4 menjadi presensi">TL3, PSW4 menjadi presensi</option>
-            </select>
+            <input type="text" id="reqStatus" placeholder="Contoh: Alpa menjadi DL, TL1 menjadi presensi, PSW1..." required />
           </div>
           <div class="form-group">
             <label for="reqKeterangan">Keterangan</label>
@@ -988,38 +957,7 @@
           </div>
           <div class="form-group">
             <label for="editStatus">Status Absen</label>
-            <select id="editStatus" required>
-              <option value="Alpa">Alpa</option>
-              <option value="Alpa menjadi Cuti">Alpa menjadi Cuti</option>
-              <option value="Alpa menjadi DL">Alpa menjadi DL</option>
-              <option value="Alpa menjadi Izin">Alpa menjadi Izin</option>
-              <option value="Alpa menjadi presensi">Alpa menjadi presensi</option>
-              <option value="PSW1">PSW1</option>
-              <option value="PSW2">PSW2</option>
-              <option value="PSW4">PSW4</option>
-              <option value="PSW4 menjadi presensi">PSW4 menjadi presensi</option>
-              <option value="TL1">TL1</option>
-              <option value="TL1 menjadi DL">TL1 menjadi DL</option>
-              <option value="TL1 menjadi Izin">TL1 menjadi Izin</option>
-              <option value="TL1 menjadi presensi">TL1 menjadi presensi</option>
-              <option value="TL1, Alpa">TL1, Alpa</option>
-              <option value="TL1, PSW 4 menjadi DL">TL1, PSW 4 menjadi DL</option>
-              <option value="TL1, PSW1">TL1, PSW1</option>
-              <option value="TL1, PSW1 menjadi presensi">TL1, PSW1 menjadi presensi</option>
-              <option value="TL1, PSW4">TL1, PSW4</option>
-              <option value="TL1, PSW4 menjadi presensi">TL1, PSW4 menjadi presensi</option>
-              <option value="TL2">TL2</option>
-              <option value="TL2, PSW2 menjadi presensi">TL2, PSW2 menjadi presensi</option>
-              <option value="TL2, PSW4">TL2, PSW4</option>
-              <option value="TL2, PSW4 menjadi DL">TL2, PSW4 menjadi DL</option>
-              <option value="TL2, PSW4 menjadi presensi">TL2, PSW4 menjadi presensi</option>
-              <option value="TL3">TL3</option>
-              <option value="TL3 menjadi presensi">TL3 menjadi presensi</option>
-              <option value="TL3, PSW">TL3, PSW</option>
-              <option value="TL3, PSW1 menjadi presensi">TL3, PSW1 menjadi presensi</option>
-              <option value="TL3, PSW4">TL3, PSW4</option>
-              <option value="TL3, PSW4 menjadi presensi">TL3, PSW4 menjadi presensi</option>
-            </select>
+            <input type="text" id="editStatus" placeholder="Contoh: Alpa menjadi DL, TL1 menjadi presensi, PSW1..." required />
           </div>
           <div class="form-group">
             <label for="editKeterangan">Keterangan</label>
@@ -1911,8 +1849,6 @@
     }
 
     enhanceSelect(document.getElementById('statusFilter'), { searchable: false });
-    enhanceSelect(document.getElementById('reqStatus'), { searchable: true });
-    enhanceSelect(document.getElementById('editStatus'), { searchable: true });
 
     // New Request Modal
     const newModal = document.getElementById('newModal');
@@ -1927,7 +1863,6 @@
         }
         renderEmployeeDropdown('');
       }
-      syncCustomSelect('reqStatus');
       newModal.classList.add('open');
     });
     document.getElementById('closeModalBtn').addEventListener('click', () => {
@@ -1944,7 +1879,7 @@
       const parts = rawDate.split('-');
       const formattedDate = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : rawDate;
 
-      const statusAbsensi = document.getElementById('reqStatus').value;
+      const statusAbsensi = document.getElementById('reqStatus').value.trim();
       const keterangan = document.getElementById('reqKeterangan').value.trim();
       const linkDatadukung = document.getElementById('reqLink').value.trim();
 
@@ -1995,8 +1930,7 @@
         if (res.success) {
           newModal.classList.remove('open');
           document.getElementById('newRequestForm').reset();
-          syncCustomSelect('reqStatus');
-          await loadData(true);
+              await loadData(true);
         }
       } catch (err) {
         showToast(err.message, 'warning');
@@ -2035,16 +1969,7 @@
         document.getElementById('editTanggal').value = '';
       }
 
-      const editStatusSelect = document.getElementById('editStatus');
-      const optionExists = Array.from(editStatusSelect.options).some(opt => opt.value === rec.statusAbsensi);
-      if (!optionExists && rec.statusAbsensi) {
-        const customOpt = document.createElement('option');
-        customOpt.value = rec.statusAbsensi;
-        customOpt.textContent = rec.statusAbsensi;
-        editStatusSelect.appendChild(customOpt);
-      }
-      editStatusSelect.value = rec.statusAbsensi;
-      syncCustomSelect('editStatus');
+      document.getElementById('editStatus').value = rec.statusAbsensi || '';
       document.getElementById('editKeterangan').value = rec.keterangan || '';
       document.getElementById('editLink').value = rec.linkDatadukung || '';
 
@@ -2065,7 +1990,7 @@
       const parts = rawDate.split('-');
       const formattedDate = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : rawDate;
 
-      const statusAbsensi = document.getElementById('editStatus').value;
+      const statusAbsensi = document.getElementById('editStatus').value.trim();
       const keterangan = document.getElementById('editKeterangan').value.trim();
       const linkDatadukung = document.getElementById('editLink').value.trim();
 
