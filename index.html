@@ -1633,7 +1633,14 @@
           rowNo: rowNo,
           decision: decision
         };
-        if (note !== undefined) reqBody.note = note;
+        if (note !== undefined) {
+          reqBody.note = note;
+          if (action === 'verify1') {
+            reqBody.keteranganV1 = note;
+          } else if (action === 'verify2') {
+            reqBody.keteranganV2 = note;
+          }
+        }
         const res = await callApi(reqBody);
         showToast(res.message, res.success ? 'success' : 'warning');
         if (!res.success) {
