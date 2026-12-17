@@ -2085,13 +2085,17 @@
       document.getElementById('editKeteranganV2').value = rec.keteranganV2 || '';
 
       const role = currentUser ? currentUser.role : 'user';
+      const isAdmin = role === 'admin';
       const isV1 = role === 'verifikator1';
       const isV2 = role === 'verifikator2';
 
       // Role-based field enable/disable rules:
-      // - verifikator1: Keterangan & KeteranganV2 disabled, KeteranganV1 enabled
-      // - verifikator2: Keterangan & KeteranganV1 disabled, KeteranganV2 enabled
-      // - user: Keterangan enabled, KeteranganV1 & KeteranganV2 disabled
+      // - admin: Tanggal & Status enabled
+      // - verifikator1: Tanggal, Status, Keterangan & KeteranganV2 disabled, KeteranganV1 enabled
+      // - verifikator2: Tanggal, Status, Keterangan & KeteranganV1 disabled, KeteranganV2 enabled
+      // - user: Tanggal, Status, KeteranganV1 & KeteranganV2 disabled, Keterangan enabled
+      document.getElementById('editTanggal').disabled = !isAdmin;
+      document.getElementById('editStatus').disabled = !isAdmin;
       document.getElementById('editKeterangan').disabled = (isV1 || isV2);
       document.getElementById('editKeteranganV1').disabled = !isV1;
       document.getElementById('editKeteranganV2').disabled = !isV2;
