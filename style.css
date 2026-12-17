@@ -3557,3 +3557,25 @@ html.dark .emp-dropdown-menu {
   font-size: 13px;
   padding: 5px 12px;
 }
+
+.link-input-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+
+.link-input-row input[type="url"] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.link-open-btn {
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  min-height: 38px;
+  white-space: nowrap;
+  font-weight: 600;
+}
