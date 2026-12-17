@@ -1446,7 +1446,7 @@
 
         if (currentUser.role === 'verifikator1') {
           if (r.approvalInspektorat === 'YES') {
-            actionHtml = `<span class="badge badge-locked">Terkunci</span>`;
+            actionHtml = ``;
           } else {
             canSelect = true;
             actionHtml = `
@@ -1456,7 +1456,6 @@
         } else if (currentUser.role === 'verifikator2') {
           if (r.approvalKatim !== 'YES') {
             actionHtml = `
-              <span class="badge badge-locked">Menunggu Katim</span>
               <button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})" title="Detail &amp; Verifikasi" aria-label="Detail &amp; Verifikasi">${iconEdit}</button>
             `;
           } else {
