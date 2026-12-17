@@ -1726,7 +1726,8 @@
       if (isV1) {
         target.approvalKatim = decision;
         if (note !== undefined) target.keteranganV1 = note;
-        target.lastEditLogby = note !== undefined ? note : formatNowLog('V1', decision);
+        target.log = formatNowLog('V1', decision);
+      target.lastEditLogby = target.log;
       } else {
         target.approvalInspektorat = decision;
         if (note !== undefined) target.keteranganV2 = note;
@@ -2393,7 +2394,7 @@
       document.getElementById('logTanggal').textContent = rec.tanggal || '-';
       document.getElementById('logStatusV1').innerHTML = renderBadge(rec.approvalKatim);
       document.getElementById('logStatusV2').innerHTML = renderBadge(rec.approvalInspektorat);
-      document.getElementById('logTextContent').textContent = rec.keteranganV1 || rec.lastEditLogby || 'Belum ada riwayat perubahan.';
+      document.getElementById('logTextContent').textContent = rec.log || rec.lastEditLogby || 'Belum ada riwayat perubahan.';
 
       logModal.classList.add('open');
     }
