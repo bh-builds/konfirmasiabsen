@@ -1019,6 +1019,60 @@
     </div>
   </div>
 
+  <!-- MODAL KONFIRMASI HAPUS (ADMIN) -->
+  <div class="modal-backdrop" id="deleteModal">
+    <div class="modal-card sub-modal-card delete-modal-card">
+      <div class="modal-header">
+        <div class="modal-title delete-modal-title-wrap">
+          <div class="delete-modal-icon" aria-hidden="true">
+            <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6"></path>
+              <path d="M14 11v6"></path>
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+            </svg>
+          </div>
+          <div>
+            <h3>Konfirmasi Hapus Data <span id="deleteRowBadge" class="numeral" style="color:var(--danger-text);"></span></h3>
+            <span>Apakah yakin akan menghapus data konfirmasi absensi berikut?</span>
+          </div>
+        </div>
+        <button type="button" class="modal-close" id="closeDeleteModalBtn" aria-label="Tutup">
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="form-modal-body">
+        <div class="delete-detail-card">
+          <div class="delete-detail-row">
+            <span class="delete-detail-label">Nama</span>
+            <span class="delete-detail-value" id="deleteDetailNama">-</span>
+          </div>
+          <div class="delete-detail-row">
+            <span class="delete-detail-label">NIP</span>
+            <span class="delete-detail-value numeral" id="deleteDetailNip">-</span>
+          </div>
+          <div class="delete-detail-row">
+            <span class="delete-detail-label">Tanggal</span>
+            <span class="delete-detail-value numeral" id="deleteDetailTanggal">-</span>
+          </div>
+          <div class="delete-detail-row">
+            <span class="delete-detail-label">Status</span>
+            <span class="delete-detail-value" id="deleteDetailStatus">-</span>
+          </div>
+        </div>
+        <p class="delete-warning-note">Tindakan ini akan menghapus data secara permanen dari spreadsheet dan tidak dapat dibatalkan.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="cancelDeleteModalBtn">Batal</button>
+        <button type="button" class="btn-danger" id="confirmDeleteBtn">Hapus Data</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL LOG DETAIL -->
   <div class="modal-backdrop" id="logModal">
     <div class="modal-card sub-modal-card">
@@ -2082,9 +2136,43 @@
       editModal.classList.remove('open');
     });
 
-    async function confirmDeleteRow(rowNo) {
+    let pendingDeleteRowNo = null;
+    const deleteModal = document.getElementById('deleteModal');
+
+    function closeDeleteModal() {
+      pendingDeleteRowNo = null;
+      if (deleteModal) deleteModal.classList.remove('open');
+    }
+
+    function confirmDeleteRow(rowNo) {
       if (!currentUser || currentUser.role !== 'admin') return;
-      if (!confirm(`Hapus data konfirmasi absensi No #${rowNo}?`)) return;
+      const rec = allRecords.find(r => String(r.no) === String(rowNo));
+      if (!rec) {
+        showToast('Data tidak ditemukan.', 'warning');
+        return;
+      }
+      pendingDeleteRowNo = rec.no;
+      document.getElementById('deleteRowBadge').textContent = `#${rec.no}`;
+      document.getElementById('deleteDetailNama').textContent = rec.nama || '-';
+      document.getElementById('deleteDetailNip').textContent = rec.nip || '-';
+      document.getElementById('deleteDetailTanggal').textContent = rec.tanggal || '-';
+      document.getElementById('deleteDetailStatus').textContent = rec.statusAbsensi || '-';
+      deleteModal.classList.add('open');
+    }
+
+    document.getElementById('closeDeleteModalBtn').addEventListener('click', closeDeleteModal);
+    document.getElementById('cancelDeleteModalBtn').addEventListener('click', closeDeleteModal);
+    deleteModal.addEventListener('click', (e) => {
+      if (e.target === deleteModal) closeDeleteModal();
+    });
+
+    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+      if (!currentUser || currentUser.role !== 'admin' || pendingDeleteRowNo === null) return;
+      const rowNo = pendingDeleteRowNo;
+      const btn = document.getElementById('confirmDeleteBtn');
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Menghapus...';
       try {
         const res = await callApi({
           action: 'deleteRequest',
@@ -2096,11 +2184,15 @@
           allRecords = allRecords.filter(r => String(r.no) !== String(rowNo));
           updateKpis();
           renderTable();
+          closeDeleteModal();
         }
       } catch (err) {
         showToast('Gagal menghapus data: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
       }
-    }
+    });
 
     function openEditModal(rowNo) {
       const rec = allRecords.find(r => String(r.no) === String(rowNo));
