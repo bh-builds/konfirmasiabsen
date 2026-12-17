@@ -968,9 +968,43 @@
             <label for="editKeterangan">Keterangan</label>
             <textarea id="editKeterangan" placeholder="Tuliskan detail/alasan konfirmasi absensi..."></textarea>
           </div>
-          <div class="form-group" style="margin-bottom:0;">
+          <div class="form-group">
             <label for="editLink">Link Data Dukung (pengajuan Surat Tugas / screenshot WA katim)</label>
             <input type="url" id="editLink" placeholder="https://drive.google.com/..." />
+          </div>
+
+          <div class="form-group modal-verify-section" id="modalVerifySection" style="display:none;">
+            <label id="modalVerifyLabel">Status &amp; Aksi Verifikasi</label>
+            <div class="modal-verify-row">
+              <div class="modal-verify-status" id="modalVerifyStatusBadge">
+                <span class="badge badge-no">belum</span>
+              </div>
+              <span class="modal-verify-divider" aria-hidden="true">|</span>
+              <div class="modal-verify-actions" id="modalVerifyActions">
+                <button type="button" class="mini-btn btn-approve modal-action-btn" id="modalApproveBtn" title="Approve" aria-label="Approve">
+                  <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Approve</span>
+                </button>
+                <button type="button" class="mini-btn btn-reject modal-action-btn" id="modalRejectBtn" title="Reject" aria-label="Reject">
+                  <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  <span>Reject</span>
+                </button>
+                <button type="button" class="mini-btn btn-reset modal-action-btn" id="modalResetBtn" title="Reset" aria-label="Reset">
+                  <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                  <span>Reset</span>
+                </button>
+              </div>
+            </div>
+            <div class="modal-verify-lock-note" id="modalVerifyLockNote" style="display:none;"></div>
+          </div>
+
+          <div class="form-group" id="groupKeteranganV1">
+            <label for="editKeteranganV1">Catatan Verifikator 1</label>
+            <textarea id="editKeteranganV1" placeholder="Catatan dari Verifikator 1 (Katim)..."></textarea>
+          </div>
+          <div class="form-group" id="groupKeteranganV2" style="margin-bottom:0;">
+            <label for="editKeteranganV2">Catatan Verifikator 2</label>
+            <textarea id="editKeteranganV2" placeholder="Catatan dari Verifikator 2 (Inspektorat / Auditor)..."></textarea>
           </div>
         </div>
         <div class="modal-footer">
@@ -1415,28 +1449,20 @@
             actionHtml = `<span class="badge badge-locked">Terkunci</span>`;
           } else {
             canSelect = true;
-            const canResetV1 = r.approvalKatim !== 'NO';
             actionHtml = `
-              <button type="button" class="mini-btn btn-approve" onclick="verifyRow(${r.no}, 'YES')" title="Approve" aria-label="Approve">${iconApprove}</button>
-              <button type="button" class="mini-btn btn-reject" onclick="verifyRow(${r.no}, 'REJECTED')" title="Tolak" aria-label="Tolak">${iconReject}</button>
-              <button type="button" class="mini-btn btn-reset" ${canResetV1 ? `onclick="verifyRow(${r.no}, 'NO')"` : 'disabled'} title="Reset" aria-label="Reset">${iconReset}</button>
-              <button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})" title="Edit" aria-label="Edit">${iconEdit}</button>
+              <button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})" title="Detail &amp; Verifikasi" aria-label="Detail &amp; Verifikasi">${iconEdit}</button>
             `;
           }
         } else if (currentUser.role === 'verifikator2') {
           if (r.approvalKatim !== 'YES') {
             actionHtml = `
               <span class="badge badge-locked">Menunggu Katim</span>
-              <button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})" title="Edit" aria-label="Edit">${iconEdit}</button>
+              <button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})" title="Detail &amp; Verifikasi" aria-label="Detail &amp; Verifikasi">${iconEdit}</button>
             `;
           } else {
             canSelect = true;
-            const canResetV2 = r.approvalInspektorat !== 'NO';
             actionHtml = `
-              <button type="button" class="mini-btn btn-approve" onclick="verifyRow(${r.no}, 'YES')" title="Approve" aria-label="Approve">${iconApprove}</button>
-              <button type="button" class="mini-btn btn-reject" onclick="verifyRow(${r.no}, 'REJECTED')" title="Tolak" aria-label="Tolak">${iconReject}</button>
-              <button type="button" class="mini-btn btn-reset" ${canResetV2 ? `onclick="verifyRow(${r.no}, 'NO')"` : 'disabled'} title="Reset" aria-label="Reset">${iconReset}</button>
-              <button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})" title="Edit" aria-label="Edit">${iconEdit}</button>
+              <button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})" title="Detail &amp; Verifikasi" aria-label="Detail &amp; Verifikasi">${iconEdit}</button>
             `;
           }
         } else {
@@ -1513,8 +1539,63 @@
       return `${prefix} (${decision}) by ${currentUser.nama} @ ${ts}`;
     }
 
+    function renderModalStatusBadge(status) {
+      if (status === 'YES') {
+        return `<span class="badge badge-yes">&#10003; diterima</span>`;
+      }
+      if (status === 'REJECTED') {
+        return `<span class="badge badge-rejected">&#10005; ditolak</span>`;
+      }
+      return `<span class="badge badge-no">belum</span>`;
+    }
+
+    function syncModalVerifyState(rec) {
+      if (!rec || !currentUser) return;
+      const isV1 = currentUser.role === 'verifikator1';
+      const isV2 = currentUser.role === 'verifikator2';
+      const section = document.getElementById('modalVerifySection');
+      const badgeEl = document.getElementById('modalVerifyStatusBadge');
+      const approveBtn = document.getElementById('modalApproveBtn');
+      const rejectBtn = document.getElementById('modalRejectBtn');
+      const resetBtn = document.getElementById('modalResetBtn');
+      const lockNote = document.getElementById('modalVerifyLockNote');
+      const labelEl = document.getElementById('modalVerifyLabel');
+
+      if (!isV1 && !isV2) {
+        section.style.display = 'none';
+        return;
+      }
+
+      section.style.display = 'block';
+      const currentStatus = isV1 ? (rec.approvalKatim || 'NO') : (rec.approvalInspektorat || 'NO');
+      labelEl.textContent = isV1 ? 'Status & Aksi Verifikasi 1 (Katim)' : 'Status & Aksi Verifikasi 2 (Auditor)';
+      badgeEl.innerHTML = renderModalStatusBadge(currentStatus);
+
+      let locked = false;
+      let noteText = '';
+      if (isV1 && rec.approvalInspektorat === 'YES') {
+        locked = true;
+        noteText = 'Terkunci: sudah disetujui Verifikator 2 (Inspektorat).';
+      } else if (isV2 && rec.approvalKatim !== 'YES') {
+        locked = true;
+        noteText = 'Menunggu persetujuan Verifikator 1 (Katim) terlebih dahulu.';
+      }
+
+      approveBtn.disabled = locked;
+      rejectBtn.disabled = locked;
+      resetBtn.disabled = locked || (currentStatus === 'NO');
+
+      if (noteText) {
+        lockNote.textContent = noteText;
+        lockNote.style.display = 'block';
+      } else {
+        lockNote.textContent = '';
+        lockNote.style.display = 'none';
+      }
+    }
+
     // Single Row Verification — Optimistic local state update
-    async function verifyRow(rowNo, decision) {
+    async function verifyRow(rowNo, decision, note) {
       const isV1 = currentUser.role === 'verifikator1';
       const action = isV1 ? 'verifyStep1' : 'verifyStep2';
       const target = allRecords.find(r => String(r.no) === String(rowNo));
@@ -1523,38 +1604,53 @@
       const prevSnapshot = {
         approvalKatim: target.approvalKatim,
         approvalInspektorat: target.approvalInspektorat,
+        keteranganV1: target.keteranganV1,
+        keteranganV2: target.keteranganV2,
         lastEditLogby: target.lastEditLogby
       };
 
       if (isV1) {
         target.approvalKatim = decision;
-        target.lastEditLogby = formatNowLog('V1', decision);
+        if (note !== undefined) target.keteranganV1 = note;
+        target.lastEditLogby = note !== undefined ? note : formatNowLog('V1', decision);
       } else {
         target.approvalInspektorat = decision;
+        if (note !== undefined) target.keteranganV2 = note;
         target.lastEditLogby = formatNowLog('V2 Auditor', decision);
       }
       selectedRows.delete(String(rowNo));
       updateSelectedCount();
       updateKpis();
       renderTable();
+      if (String(document.getElementById('editRowNo').value) === String(rowNo)) {
+        syncModalVerifyState(target);
+      }
 
       try {
-        const res = await callApi({
+        const reqBody = {
           action: action,
           token: authToken,
           rowNo: rowNo,
           decision: decision
-        });
+        };
+        if (note !== undefined) reqBody.note = note;
+        const res = await callApi(reqBody);
         showToast(res.message, res.success ? 'success' : 'warning');
         if (!res.success) {
           Object.assign(target, prevSnapshot);
           updateKpis();
           renderTable();
+          if (String(document.getElementById('editRowNo').value) === String(rowNo)) {
+            syncModalVerifyState(target);
+          }
         }
       } catch (err) {
         Object.assign(target, prevSnapshot);
         updateKpis();
         renderTable();
+        if (String(document.getElementById('editRowNo').value) === String(rowNo)) {
+          syncModalVerifyState(target);
+        }
         showToast(err.message, 'warning');
       }
     }
@@ -1979,9 +2075,42 @@
       document.getElementById('editStatus').value = rec.statusAbsensi || '';
       document.getElementById('editKeterangan').value = rec.keterangan || '';
       document.getElementById('editLink').value = rec.linkDatadukung || '';
+      document.getElementById('editKeteranganV1').value = rec.keteranganV1 || rec.lastEditLogby || '';
+      document.getElementById('editKeteranganV2').value = rec.keteranganV2 || '';
 
+      const role = currentUser ? currentUser.role : 'user';
+      const isV1 = role === 'verifikator1';
+      const isV2 = role === 'verifikator2';
+
+      // Role-based field enable/disable rules:
+      // - verifikator1: Keterangan & KeteranganV2 disabled, KeteranganV1 enabled
+      // - verifikator2: Keterangan & KeteranganV1 disabled, KeteranganV2 enabled
+      // - user: Keterangan enabled, KeteranganV1 & KeteranganV2 disabled
+      document.getElementById('editKeterangan').disabled = (isV1 || isV2);
+      document.getElementById('editKeteranganV1').disabled = !isV1;
+      document.getElementById('editKeteranganV2').disabled = !isV2;
+
+      syncModalVerifyState(rec);
       editModal.classList.add('open');
     }
+
+    // Relocated modal action buttons (Approve, Reject, Reset)
+    ['modalApproveBtn', 'modalRejectBtn', 'modalResetBtn'].forEach(btnId => {
+      const decisionMap = {
+        modalApproveBtn: 'YES',
+        modalRejectBtn: 'REJECTED',
+        modalResetBtn: 'NO'
+      };
+      document.getElementById(btnId).addEventListener('click', () => {
+        const rowNo = document.getElementById('editRowNo').value;
+        if (!rowNo || !currentUser) return;
+        const isV1 = currentUser.role === 'verifikator1';
+        const note = isV1
+          ? document.getElementById('editKeteranganV1').value.trim()
+          : document.getElementById('editKeteranganV2').value.trim();
+        verifyRow(rowNo, decisionMap[btnId], note);
+      });
+    });
 
     document.getElementById('editRequestForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -2000,21 +2129,30 @@
       const statusAbsensi = document.getElementById('editStatus').value.trim();
       const keterangan = document.getElementById('editKeterangan').value.trim();
       const linkDatadukung = document.getElementById('editLink').value.trim();
+      const keteranganV1 = document.getElementById('editKeteranganV1').value.trim();
+      const keteranganV2 = document.getElementById('editKeteranganV2').value.trim();
 
       btn.disabled = true;
       btn.textContent = 'Menyimpan...';
 
       try {
+        const editPayload = {
+          tanggal: formattedDate,
+          statusAbsensi: statusAbsensi,
+          keterangan: keterangan,
+          linkDatadukung: linkDatadukung
+        };
+        if (currentUser && currentUser.role === 'verifikator1') {
+          editPayload.keteranganV1 = keteranganV1;
+        } else if (currentUser && currentUser.role === 'verifikator2') {
+          editPayload.keteranganV2 = keteranganV2;
+        }
+
         const res = await callApi({
           action: 'editRequest',
           token: authToken,
           rowNo: rowNo,
-          data: {
-            tanggal: formattedDate,
-            statusAbsensi: statusAbsensi,
-            keterangan: keterangan,
-            linkDatadukung: linkDatadukung
-          }
+          data: editPayload
         });
         showToast(res.message, res.success ? 'success' : 'warning');
         if (res.success) {
@@ -2054,7 +2192,7 @@
       document.getElementById('logTanggal').textContent = rec.tanggal || '-';
       document.getElementById('logStatusV1').innerHTML = renderBadge(rec.approvalKatim);
       document.getElementById('logStatusV2').innerHTML = renderBadge(rec.approvalInspektorat);
-      document.getElementById('logTextContent').textContent = rec.lastEditLogby || 'Belum ada riwayat perubahan.';
+      document.getElementById('logTextContent').textContent = rec.keteranganV1 || rec.lastEditLogby || 'Belum ada riwayat perubahan.';
 
       logModal.classList.add('open');
     }
