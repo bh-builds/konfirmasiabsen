@@ -833,7 +833,15 @@
           <thead>
             <tr>
               <th style="width:36px; text-align:center;" id="thCheck"><input type="checkbox" id="selectAllChk" /></th>
-              <th style="width:46px;" id="thNo">No</th>
+              <th style="width:62px;" id="thNo" class="sortable" title="Urutkan berdasarkan No">
+                <span class="th-sort-wrap">
+                  <span>No</span>
+                  <svg id="sortIconNo" class="sort-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 15l5 5 5-5"></path>
+                    <path d="M7 9l5-5 5 5"></path>
+                  </svg>
+                </span>
+              </th>
               <th class="sortable" id="sortNamaTh" title="Urutkan berdasarkan Nama">
                 <span class="th-sort-wrap">
                   <span>Pegawai &amp; NIP</span>
@@ -1064,7 +1072,7 @@
             <span class="delete-detail-value" id="deleteDetailStatus">-</span>
           </div>
         </div>
-        <p class="delete-warning-note">Tindakan ini akan menghapus data secara permanen dari spreadsheet dan tidak dapat dibatalkan.</p>
+        <p class="delete-warning-note">Tindakan ini akan menghapus data secara permanen dari database dan tidak dapat dibatalkan.</p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn-secondary" id="cancelDeleteModalBtn">Batal</button>
@@ -1128,7 +1136,7 @@
     let allRecords = [];
     let employeeDirectory = [];
     let selectedRows = new Set();
-    let sortState = { key: null, dir: 'asc' }; // key: 'nama' | 'tanggal' | null
+    let sortState = { key: null, dir: 'asc' }; // key: 'no' | 'nama' | 'tanggal' | null
 
     // Elements
     const loginView = document.getElementById('loginView');
@@ -1323,7 +1331,16 @@
       }
 
       document.getElementById('thCheck').style.display = isVerifier ? '' : 'none';
-      document.getElementById('thNo').style.display = '';
+      const thNoEl = document.getElementById('thNo');
+      thNoEl.style.display = '';
+      thNoEl.classList.toggle('sortable', showNamaNip);
+      thNoEl.title = showNamaNip ? 'Urutkan berdasarkan No' : '';
+      const sortIconNoEl = document.getElementById('sortIconNo');
+      if (sortIconNoEl) sortIconNoEl.style.display = showNamaNip ? '' : 'none';
+      if (!showNamaNip && sortState.key !== 'tanggal') {
+        sortState = { key: null, dir: 'asc' };
+        updateSortHeaderUI();
+      }
       document.getElementById('sortNamaTh').style.display = showNamaNip ? '' : 'none';
       document.getElementById('bulkActionsGroup').style.display = isVerifier ? 'flex' : 'none';
       document.getElementById('verifikatorEmpGroup').style.display = showNamaNip ? 'block' : 'none';
@@ -1417,8 +1434,10 @@
     }
 
     function updateSortHeaderUI() {
+      const thNo = document.getElementById('thNo');
       const thNama = document.getElementById('sortNamaTh');
       const thTanggal = document.getElementById('sortTanggalTh');
+      const iconNo = document.getElementById('sortIconNo');
       const iconNama = document.getElementById('sortIconNama');
       const iconTanggal = document.getElementById('sortIconTanggal');
 
@@ -1426,8 +1445,15 @@
       const ascSvg = '<path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path>';
       const descSvg = '<path d="M12 5v14"></path><path d="M19 12l-7 7-7-7"></path>';
 
+      if (thNo) thNo.classList.toggle('active-sort', sortState.key === 'no');
       thNama.classList.toggle('active-sort', sortState.key === 'nama');
       thTanggal.classList.toggle('active-sort', sortState.key === 'tanggal');
+
+      if (iconNo) {
+        iconNo.innerHTML = sortState.key === 'no'
+          ? (sortState.dir === 'asc' ? ascSvg : descSvg)
+          : neutralSvg;
+      }
 
       iconNama.innerHTML = sortState.key === 'nama'
         ? (sortState.dir === 'asc' ? ascSvg : descSvg)
@@ -1439,6 +1465,10 @@
     }
 
     function toggleSort(key) {
+      const role = currentUser ? currentUser.role : 'user';
+      const isPrivileged = (role === 'admin' || role === 'verifikator1' || role === 'verifikator2');
+      if (!isPrivileged && key !== 'tanggal') return;
+
       if (sortState.key === key) {
         sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
       } else {
@@ -1449,6 +1479,7 @@
       renderTable();
     }
 
+    document.getElementById('thNo').addEventListener('click', () => toggleSort('no'));
     document.getElementById('sortNamaTh').addEventListener('click', () => toggleSort('nama'));
     document.getElementById('sortTanggalTh').addEventListener('click', () => toggleSort('tanggal'));
 
@@ -1480,6 +1511,9 @@
       if (sortState.key) {
         const factor = sortState.dir === 'asc' ? 1 : -1;
         filtered = [...filtered].sort((a, b) => {
+          if (sortState.key === 'no') {
+            return (Number(a.no) - Number(b.no)) * factor;
+          }
           if (sortState.key === 'nama') {
             return a.nama.localeCompare(b.nama, 'id', { sensitivity: 'base' }) * factor;
           }
