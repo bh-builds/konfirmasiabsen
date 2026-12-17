@@ -1239,11 +1239,15 @@
 
       const wrapper = document.getElementById('dispRoleWrapper');
       const usernameEl = document.getElementById('dispUsername');
+      const isAdmin = (currentUser.role === 'admin');
       const isVerifier = (currentUser.role === 'verifikator1' || currentUser.role === 'verifikator2');
-      wrapper.classList.toggle('is-admin', isVerifier);
+      const showNamaNip = isVerifier || isAdmin;
+      wrapper.classList.toggle('is-admin', showNamaNip);
 
       let roleLabel = 'Pegawai (User)';
-      if (currentUser.role === 'verifikator1') {
+      if (isAdmin) {
+        roleLabel = 'Admin';
+      } else if (currentUser.role === 'verifikator1') {
         roleLabel = 'Verifikator 1';
       } else if (currentUser.role === 'verifikator2') {
         roleLabel = 'Verifikator 2';
@@ -1258,11 +1262,17 @@
       document.getElementById('footerInfoText').textContent =
         `ApprovalST • ${roleLabel} • ${currentUser.nama} (${currentUser.nip})`;
 
+      const addBtn = document.getElementById('openNewModalBtn');
+      if (addBtn) {
+        addBtn.disabled = !isAdmin;
+        addBtn.style.display = isAdmin ? '' : 'none';
+      }
+
       document.getElementById('thCheck').style.display = isVerifier ? '' : 'none';
       document.getElementById('thNo').style.display = '';
-      document.getElementById('sortNamaTh').style.display = isVerifier ? '' : 'none';
+      document.getElementById('sortNamaTh').style.display = showNamaNip ? '' : 'none';
       document.getElementById('bulkActionsGroup').style.display = isVerifier ? 'flex' : 'none';
-      document.getElementById('verifikatorEmpGroup').style.display = isVerifier ? 'block' : 'none';
+      document.getElementById('verifikatorEmpGroup').style.display = showNamaNip ? 'block' : 'none';
       document.getElementById('statusFilter').value = 'ALL';
       syncCustomSelect('statusFilter');
 
@@ -1276,7 +1286,9 @@
       const tbody = document.getElementById('tableBody');
       const refreshBtn = document.getElementById('refreshBtn');
       const isVerifier = currentUser && (currentUser.role === 'verifikator1' || currentUser.role === 'verifikator2');
-      const colCount = isVerifier ? 10 : 8;
+      const isAdmin = currentUser && currentUser.role === 'admin';
+      const showNamaNip = isVerifier || isAdmin;
+      const colCount = (isVerifier ? 1 : 0) + (showNamaNip ? 1 : 0) + 8;
       const spinStart = Date.now();
 
       refreshBtn.classList.add('is-loading');
@@ -1424,7 +1436,9 @@
         });
       }
 
-      const colCount = isVerifier ? 10 : 8;
+      const isAdmin = currentUser && currentUser.role === 'admin';
+      const showNamaNip = isVerifier || isAdmin;
+      const colCount = (isVerifier ? 1 : 0) + (showNamaNip ? 1 : 0) + 8;
       if (filtered.length === 0) {
         tbody.innerHTML = `<tr><td colspan="${colCount}" style="text-align:center; padding:28px; color:var(--text-muted);">Tidak ada data yang sesuai filter.</td></tr>`;
         return;
@@ -1447,6 +1461,7 @@
         const iconReject = `<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
         const iconReset = `<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>`;
         const iconEdit = `<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>`;
+        const iconDelete = `<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>`;
 
         if (currentUser.role === 'verifikator1') {
           if (r.approvalInspektorat === 'YES') {
@@ -1468,6 +1483,11 @@
               <button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})" title="Detail &amp; Verifikasi" aria-label="Detail &amp; Verifikasi">${iconEdit}</button>
             `;
           }
+        } else if (currentUser.role === 'admin') {
+          actionHtml = `
+            <button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})" title="Edit" aria-label="Edit">${iconEdit}</button>
+            <button type="button" class="mini-btn btn-reject" onclick="confirmDeleteRow(${r.no})" title="Hapus" aria-label="Hapus">${iconDelete}</button>
+          `;
         } else {
           // Regular user: disable edit & show warning if already verified by verifikator1 and/or verifikator2
           if (isUserVerifiedLocked) {
@@ -1483,8 +1503,8 @@
         return `
           <tr${isUserVerifiedLocked ? ' class="row-verified-locked"' : ''}>
             ${isVerifier ? `<td style="text-align:center;">${canSelect ? `<input type="checkbox" class="row-chk" value="${r.no}" ${selectedRows.has(String(r.no)) ? 'checked' : ''} onchange="toggleRowSelect('${r.no}', this.checked)" />` : ''}</td>` : ''}
-            <td class="numeral"><strong>${isVerifier ? r.no : (idx + 1)}</strong></td>
-            ${isVerifier ? `<td>
+            <td class="numeral"><strong>${showNamaNip ? r.no : (idx + 1)}</strong></td>
+            ${showNamaNip ? `<td>
               <div class="emp-name">${escapeHtml(r.nama)}</div>
               <div class="emp-nip">${escapeHtml(r.nip)}</div>
             </td>` : ''}
@@ -2062,12 +2082,32 @@
       editModal.classList.remove('open');
     });
 
+    async function confirmDeleteRow(rowNo) {
+      if (!currentUser || currentUser.role !== 'admin') return;
+      if (!confirm(`Hapus data konfirmasi absensi No #${rowNo}?`)) return;
+      try {
+        const res = await callApi({
+          action: 'deleteRequest',
+          token: authToken,
+          rowNo: rowNo
+        });
+        showToast(res.message || (res.success ? 'Data berhasil dihapus.' : 'Gagal menghapus data.'), res.success ? 'success' : 'warning');
+        if (res.success) {
+          allRecords = allRecords.filter(r => String(r.no) !== String(rowNo));
+          updateKpis();
+          renderTable();
+        }
+      } catch (err) {
+        showToast('Gagal menghapus data: ' + err.message, 'error');
+      }
+    }
+
     function openEditModal(rowNo) {
       const rec = allRecords.find(r => String(r.no) === String(rowNo));
       if (!rec) return;
 
-      const isVerifier = currentUser && (currentUser.role === 'verifikator1' || currentUser.role === 'verifikator2');
-      if (!isVerifier && (rec.approvalKatim === 'YES' || rec.approvalInspektorat === 'YES')) {
+      const isVerifierOrAdmin = currentUser && (currentUser.role === 'verifikator1' || currentUser.role === 'verifikator2' || currentUser.role === 'admin');
+      if (!isVerifierOrAdmin && (rec.approvalKatim === 'YES' || rec.approvalInspektorat === 'YES')) {
         showToast('sudah diverifikasi tidak bisa edit', 'warning');
         return;
       }
