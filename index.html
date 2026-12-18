@@ -984,7 +984,7 @@
             <label for="editLink">Link Data Dukung (pengajuan Surat Tugas / screenshot WA katim)</label>
             <div class="link-input-row">
               <input type="url" id="editLink" placeholder="https://drive.google.com/..." />
-              <button type="button" class="btn-secondary link-open-btn" id="openEditLinkBtn" style="display:none;" title="Buka Link Data Dukung">Link</button>
+              <button type="button" class="btn-secondary link-open-btn" id="openEditLinkBtn" title="Buka Link Data Dukung">Buka &#8599;</button>
             </div>
           </div>
 
@@ -1537,7 +1537,7 @@
 
       tbody.innerHTML = filtered.map((r, idx) => {
         const docHtml = r.linkDatadukung
-          ? `<a href="${escapeHtml(r.linkDatadukung)}" target="_blank" rel="noopener" class="doc-link">Buka Bukti &#8599;</a>`
+          ? `<a href="${escapeHtml(r.linkDatadukung)}" target="_blank" rel="noopener" class="doc-link">Buka &#8599;</a>`
           : `<span style="color:var(--text-muted); font-size:11.5px;">Tidak ada</span>`;
 
         const keteranganHtml = r.keterangan
@@ -1582,7 +1582,7 @@
         } else {
           // Regular user: disable edit & show warning if already verified by verifikator1 and/or verifikator2
           if (isUserVerifiedLocked) {
-            actionHtml = `<button type="button" class="mini-btn btn-edit-disabled" onclick="showToast('sudah diverifikasi tidak bisa edit', 'warning')" title="sudah diverifikasi tidak bisa edit" aria-label="Edit (Terkunci)" aria-disabled="true">${iconEdit}</button>`;
+            actionHtml = `<button type="button" class="mini-btn btn-edit-disabled" onclick="showToast('tidak bisa edit sudah diverifikasi verifikator1', 'warning')" title="tidak bisa edit sudah diverifikasi verifikator1" aria-label="Edit (Terkunci)" aria-disabled="true">${iconEdit}</button>`;
           } else {
             actionHtml = `<button type="button" class="mini-btn btn-edit" onclick="openEditModal(${r.no})" title="Edit" aria-label="Edit">${iconEdit}</button>`;
           }
@@ -2238,7 +2238,7 @@
 
       const isVerifierOrAdmin = currentUser && (currentUser.role === 'verifikator1' || currentUser.role === 'verifikator2' || currentUser.role === 'admin');
       if (!isVerifierOrAdmin && (rec.approvalKatim === 'YES' || rec.approvalInspektorat === 'YES')) {
-        showToast('sudah diverifikasi tidak bisa edit', 'warning');
+        showToast('tidak bisa edit sudah diverifikasi verifikator1', 'warning');
         return;
       }
 
@@ -2270,13 +2270,14 @@
       // - user: Tanggal, Status, KeteranganV1 & KeteranganV2 disabled, Keterangan enabled
       document.getElementById('editTanggal').disabled = !isAdmin;
       document.getElementById('editStatus').disabled = !isAdmin;
-      document.getElementById('editKeterangan').disabled = (isV1 || isV2);
-      document.getElementById('editKeteranganV1').disabled = !isV1;
-      document.getElementById('editKeteranganV2').disabled = !isV2;
+      document.getElementById('editKeterangan').disabled = !(isAdmin || role === 'user');
+      document.getElementById('editLink').disabled = isV2;
+      document.getElementById('editKeteranganV1').disabled = !(isAdmin || isV1);
+      document.getElementById('editKeteranganV2').disabled = !(isAdmin || isV2);
 
       const openLinkBtn = document.getElementById('openEditLinkBtn');
       if (openLinkBtn) {
-        openLinkBtn.style.display = (isV1 || isV2) ? 'inline-flex' : 'none';
+        openLinkBtn.style.display = 'inline-flex';
       }
 
       syncModalVerifyState(rec);
@@ -2319,9 +2320,11 @@
       const btn = document.getElementById('submitEditBtn');
       const rowNo = document.getElementById('editRowNo').value;
       const targetRec = allRecords.find(r => String(r.no) === String(rowNo));
-      const isVerifier = currentUser && (currentUser.role === 'verifikator1' || currentUser.role === 'verifikator2');
-      if (targetRec && !isVerifier && (targetRec.approvalKatim === 'YES' || targetRec.approvalInspektorat === 'YES')) {
-        showToast('sudah diverifikasi tidak bisa edit', 'warning');
+      const role = currentUser ? currentUser.role : 'user';
+      const isAdmin = role === 'admin';
+      const isVerifier = (role === 'verifikator1' || role === 'verifikator2');
+      if (targetRec && !isVerifier && !isAdmin && (targetRec.approvalKatim === 'YES' || targetRec.approvalInspektorat === 'YES')) {
+        showToast('tidak bisa edit sudah diverifikasi verifikator1', 'warning');
         return;
       }
       const rawDate = document.getElementById('editTanggal').value;
@@ -2344,9 +2347,12 @@
           keterangan: keterangan,
           linkDatadukung: linkDatadukung
         };
-        if (currentUser && currentUser.role === 'verifikator1') {
+        if (isAdmin) {
           editPayload.keteranganV1 = keteranganV1;
-        } else if (currentUser && currentUser.role === 'verifikator2') {
+          editPayload.keteranganV2 = keteranganV2;
+        } else if (role === 'verifikator1') {
+          editPayload.keteranganV1 = keteranganV1;
+        } else if (role === 'verifikator2') {
           editPayload.keteranganV2 = keteranganV2;
         }
 

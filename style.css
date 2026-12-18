@@ -3572,10 +3572,29 @@ html.dark .emp-dropdown-menu {
 
 .link-open-btn {
   flex: 0 0 auto;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0 14px;
-  min-height: 38px;
-  white-space: nowrap;
+  gap: 4px;
+  color: var(--primary-text);
+  text-decoration: none;
   font-weight: 600;
+  font-size: 11.5px;
+  padding: 4px 10px;
+  min-height: 38px;
+  border-radius: 6px;
+  background: var(--primary-light);
+  border: 1px solid var(--primary-border);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.link-open-btn:hover {
+  background: var(--primary-hover-bg, rgba(16, 185, 129, 0.16));
+  border-color: var(--primary-text);
+}
+
+html.dark .link-open-btn:hover {
+  background: rgba(52, 211, 153, 0.18);
 }
