@@ -1592,7 +1592,7 @@
         const verif2BadgeHtml = renderBadge(r.approvalInspektorat);
 
         return `
-          <tr${isUserVerifiedLocked ? ' class="row-verified-locked"' : ''}>
+          <tr>
             ${isVerifier ? `<td style="text-align:center;">${canSelect ? `<input type="checkbox" class="row-chk" value="${r.no}" ${selectedRows.has(String(r.no)) ? 'checked' : ''} onchange="toggleRowSelect('${r.no}', this.checked)" />` : ''}</td>` : ''}
             <td class="numeral"><strong>${showNamaNip ? r.no : (idx + 1)}</strong></td>
             ${showNamaNip ? `<td>

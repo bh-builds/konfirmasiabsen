@@ -3103,20 +3103,6 @@ html.dark .emp-dropdown-menu {
   animation: svgSpin360 0.75s linear infinite !important;
   transform-origin: center center;
 }
-
-/* ==========================================================================
-   Verified / Locked Row Styling (Regular User Read-Only State)
-   ========================================================================== */
-.approval-table tbody tr.row-verified-locked td {
-  background-color: var(--surface-subtle) !important;
-  color: var(--text-muted);
-  opacity: 0.72;
-}
-
-.approval-table tbody tr.row-verified-locked:hover td {
-  background-color: var(--surface-hover) !important;
-}
-
 .mini-btn.btn-edit-disabled {
   background: var(--surface-subtle);
   color: var(--text-muted);
