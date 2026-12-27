@@ -1418,9 +1418,7 @@
       refreshBtn.classList.add('is-loading');
       refreshBtn.disabled = true;
 
-      if (allRecords.length === 0) {
-        tbody.innerHTML = renderSkeletonRows(colCount, 6);
-      }
+      tbody.innerHTML = renderSkeletonRows(colCount, 6);
       selectedRows.clear();
       updateSelectedCount();
 
