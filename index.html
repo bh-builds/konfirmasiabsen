@@ -869,8 +869,41 @@
             </tr>
           </thead>
           <tbody id="tableBody">
-            <tr>
-              <td colspan="10" style="text-align:center; padding:36px; color:var(--text-muted);">Memuat data absensi...</td>
+            <tr class="skeleton-row">
+              <td><span class="skeleton-bar is-short"></span></td>
+              <td><span class="skeleton-bar is-med"></span></td>
+              <td><span class="skeleton-bar is-med"></span></td>
+              <td><span class="skeleton-bar is-short"></span></td>
+              <td><span class="skeleton-bar"></span></td>
+              <td><span class="skeleton-bar is-pill"></span></td>
+              <td><span class="skeleton-bar is-pill"></span></td>
+              <td><span class="skeleton-bar is-pill"></span></td>
+              <td><span class="skeleton-bar is-btn"></span></td>
+              <td><span class="skeleton-bar is-btn"></span></td>
+            </tr>
+            <tr class="skeleton-row">
+              <td><span class="skeleton-bar is-short"></span></td>
+              <td><span class="skeleton-bar"></span></td>
+              <td><span class="skeleton-bar is-med"></span></td>
+              <td><span class="skeleton-bar is-short"></span></td>
+              <td><span class="skeleton-bar is-med"></span></td>
+              <td><span class="skeleton-bar is-pill"></span></td>
+              <td><span class="skeleton-bar is-pill"></span></td>
+              <td><span class="skeleton-bar is-pill"></span></td>
+              <td><span class="skeleton-bar is-btn"></span></td>
+              <td><span class="skeleton-bar is-btn"></span></td>
+            </tr>
+            <tr class="skeleton-row">
+              <td><span class="skeleton-bar is-short"></span></td>
+              <td><span class="skeleton-bar is-med"></span></td>
+              <td><span class="skeleton-bar is-med"></span></td>
+              <td><span class="skeleton-bar is-short"></span></td>
+              <td><span class="skeleton-bar"></span></td>
+              <td><span class="skeleton-bar is-pill"></span></td>
+              <td><span class="skeleton-bar is-pill"></span></td>
+              <td><span class="skeleton-bar is-pill"></span></td>
+              <td><span class="skeleton-bar is-btn"></span></td>
+              <td><span class="skeleton-bar is-btn"></span></td>
             </tr>
           </tbody>
         </table>
@@ -1015,7 +1048,7 @@
 
           <div class="form-group" id="groupKeteranganV1">
             <label for="editKeteranganV1">Catatan Verifikator 1</label>
-            <textarea id="editKeteranganV1" placeholder="Catatan dari Verifikator 1 (Katim)..."></textarea>
+            <textarea id="editKeteranganV1" placeholder="Catatan dari Verifikator 1..."></textarea>
           </div>
           <div class="form-group" id="groupKeteranganV2" style="margin-bottom:0;">
             <label for="editKeteranganV2">Catatan Verifikator 2</label>
@@ -1356,6 +1389,23 @@
       }
     }
 
+    function renderSkeletonRows(colCount, rowCount = 6) {
+      const variants = ['is-short', 'is-med', '', 'is-pill', 'is-btn'];
+      let out = '';
+      for (let r = 0; r < rowCount; r++) {
+        out += '<tr class="skeleton-row">';
+        for (let c = 0; c < colCount; c++) {
+          let cls = variants[(c + r) % variants.length];
+          if (c === 0) cls = 'is-short';
+          else if (c === colCount - 1 || c === colCount - 2) cls = 'is-btn';
+          else if (c === colCount - 3 || c === colCount - 4) cls = 'is-pill';
+          out += `<td><span class="skeleton-bar ${cls}"></span></td>`;
+        }
+        out += '</tr>';
+      }
+      return out;
+    }
+
     async function loadData(forceRefresh = false) {
       const tbody = document.getElementById('tableBody');
       const refreshBtn = document.getElementById('refreshBtn');
@@ -1369,7 +1419,7 @@
       refreshBtn.disabled = true;
 
       if (allRecords.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="${colCount}" style="text-align:center; padding:28px; color:var(--text-muted);">Mengambil data dari Google Sheets...</td></tr>`;
+        tbody.innerHTML = renderSkeletonRows(colCount, 6);
       }
       selectedRows.clear();
       updateSelectedCount();
@@ -1692,7 +1742,7 @@
         noteText = 'Terkunci: sudah disetujui Verifikator 2 (Inspektorat).';
       } else if (isV2 && rec.approvalKatim !== 'YES') {
         locked = true;
-        noteText = 'Menunggu persetujuan Verifikator 1 (Katim) terlebih dahulu.';
+        noteText = 'Menunggu persetujuan Verifikator 1 terlebih dahulu.';
       }
 
       approveBtn.disabled = locked;

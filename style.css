@@ -3588,3 +3588,65 @@ html.dark .emp-dropdown-menu {
 html.dark .link-open-btn:hover {
   background: rgba(52, 211, 153, 0.18);
 }
+
+/* ==========================================================================
+   Animated Skeleton Shimmer Loader
+   ========================================================================== */
+@keyframes skeletonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-row td {
+  padding: 12px 10px;
+  vertical-align: middle;
+}
+
+.skeleton-bar {
+  display: inline-block;
+  height: 14px;
+  width: 100%;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.16) 25%,
+    rgba(148, 163, 184, 0.34) 50%,
+    rgba(148, 163, 184, 0.16) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.35s ease-in-out infinite;
+}
+
+html.dark .skeleton-bar {
+  background: linear-gradient(
+    90deg,
+    rgba(51, 65, 85, 0.55) 25%,
+    rgba(100, 116, 139, 0.45) 50%,
+    rgba(51, 65, 85, 0.55) 75%
+  );
+  background-size: 200% 100%;
+}
+
+.skeleton-bar.is-short {
+  width: 48%;
+}
+
+.skeleton-bar.is-med {
+  width: 72%;
+}
+
+.skeleton-bar.is-pill {
+  height: 22px;
+  width: 74px;
+  border-radius: 999px;
+}
+
+.skeleton-bar.is-btn {
+  height: 26px;
+  width: 26px;
+  border-radius: 6px;
+}
