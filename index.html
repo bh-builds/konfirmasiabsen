@@ -1594,7 +1594,7 @@
 
         let actionHtml = '';
         let canSelect = false;
-        const isUserVerifiedLocked = !isVerifier && (r.approvalKatim === 'YES' || r.approvalInspektorat === 'YES');
+        const isUserVerifiedLocked = !isVerifier && (r.approvalKatim === 'YES' || r.approvalInspektorat === 'YES') && r.approvalInspektorat !== 'REJECTED';
 
         const iconApprove = `<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
         const iconReject = `<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
@@ -2285,7 +2285,7 @@
       if (!rec) return;
 
       const isVerifierOrAdmin = currentUser && (currentUser.role === 'verifikator1' || currentUser.role === 'verifikator2' || currentUser.role === 'admin');
-      if (!isVerifierOrAdmin && (rec.approvalKatim === 'YES' || rec.approvalInspektorat === 'YES')) {
+      if (!isVerifierOrAdmin && (rec.approvalKatim === 'YES' || rec.approvalInspektorat === 'YES') && rec.approvalInspektorat !== 'REJECTED') {
         showToast('tidak bisa edit sudah diverifikasi verifikator1', 'warning');
         return;
       }
@@ -2371,7 +2371,7 @@
       const role = currentUser ? currentUser.role : 'user';
       const isAdmin = role === 'admin';
       const isVerifier = (role === 'verifikator1' || role === 'verifikator2');
-      if (targetRec && !isVerifier && !isAdmin && (targetRec.approvalKatim === 'YES' || targetRec.approvalInspektorat === 'YES')) {
+      if (targetRec && !isVerifier && !isAdmin && (targetRec.approvalKatim === 'YES' || targetRec.approvalInspektorat === 'YES') && targetRec.approvalInspektorat !== 'REJECTED') {
         showToast('tidak bisa edit sudah diverifikasi verifikator1', 'warning');
         return;
       }
@@ -2420,6 +2420,16 @@
             rec.statusAbsensi = statusAbsensi;
             rec.keterangan = keterangan;
             rec.linkDatadukung = linkDatadukung;
+            if (!isVerifier && !isAdmin) {
+              if (rec.approvalInspektorat === 'REJECTED') {
+                rec.approvalInspektorat = 'NO';
+                rec.approvalV2 = 'NO';
+              }
+              if (rec.approvalKatim === 'REJECTED') {
+                rec.approvalKatim = 'NO';
+                rec.approvalV1 = 'NO';
+              }
+            }
           }
           editModal.classList.remove('open');
           updateKpis();
